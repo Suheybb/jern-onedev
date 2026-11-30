@@ -42,22 +42,30 @@ function TilpassKartUtsnitt({ punkter }) {
   return null;
 }
 
-// Lager blå dråpeformet nål med tall inni (som i Prototype, side 1)
-function lagNummerertNal(nummer, erAktiv = false) {
+// Lager blå dråpeformet nål med tall inni, og rød outline hvis den tilhører en aktiv henvendelse
+function lagNummerertNal(nummer, erAktiv = false, erHenvendelse = false) {
   const farge = erAktiv ? '#2563EB' : '#3B82F6';
-  const skalering = erAktiv ? 'scale(1.1)' : 'scale(1)';
+  const skalering = erAktiv || erHenvendelse ? 'scale(1.12)' : 'scale(1)';
+  const skygge = erHenvendelse
+    ? 'drop-shadow(0 0 6px rgba(220, 38, 38, 0.65))'
+    : 'drop-shadow(0 3px 5px rgba(37, 99, 235, 0.35))';
 
   return L.divIcon({
     className: 'custom-numbered-pin',
     html: `
       <div style="
-        width: 32px;
-        height: 40px;
+        width: 34px;
+        height: 42px;
         transform: ${skalering};
-        filter: drop-shadow(0 3px 5px rgba(37, 99, 235, 0.35));
+        filter: ${skygge};
       ">
-        <svg viewBox="0 0 32 40" width="32" height="40" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 0C7.163 0 0 7.163 0 16c0 11.2 16 24 16 24s16-12.8 16-24C32 7.163 24.837 0 16 0z" fill="${farge}"/>
+        <svg viewBox="-2 -2 36 44" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M16 0C7.163 0 0 7.163 0 16c0 11.2 16 24 16 24s16-12.8 16-24C32 7.163 24.837 0 16 0z"
+            fill="${farge}"
+            stroke="${erHenvendelse ? '#DC2626' : 'none'}"
+            stroke-width="${erHenvendelse ? '2.5' : '0'}"
+          />
           <text
             x="16"
             y="20"
@@ -70,9 +78,9 @@ function lagNummerertNal(nummer, erAktiv = false) {
         </svg>
       </div>
     `,
-    iconSize: [32, 40],
-    iconAnchor: [16, 40],
-    popupAnchor: [0, -38]
+    iconSize: [34, 42],
+    iconAnchor: [17, 42],
+    popupAnchor: [0, -40]
   });
 }
 
@@ -110,6 +118,7 @@ export default function Kart({
   tilbudListe = [],
   ansattPosisjon = null,
   aktivtOppdragId = null,
+  henvendelseOppdragId = null,
   onVelgOppdrag = null,
   visRute = true,
   hoyde = '240px'
@@ -123,7 +132,6 @@ export default function Kart({
 
       if (!posisjon) return null;
 
-      // Prioriter oppdragsstatus hvis den er Fullført/Pågår, ellers vis tilbudsstatus (Bekreftet/Sendt) hvis den finnes
       let visningsStatus = oppdrag.status || 'Planlagt';
       if (
         tilhorendeTilbud &&
@@ -208,13 +216,15 @@ export default function Kart({
 
         {oppdragMedPosisjon.map((item) => {
           const erAktiv = item.id === aktivtOppdragId;
+          const erHenvendelse =
+            item.id === henvendelseOppdragId || Boolean(item.henvendelseId);
           const statusStil = hentStatusStil(item.visningsStatus);
 
           return (
             <Marker
               key={item.id}
               position={[item.posisjon.lat, item.posisjon.lng]}
-              icon={lagNummerertNal(item.nummer, erAktiv)}
+              icon={lagNummerertNal(item.nummer, erAktiv, erHenvendelse)}
               eventHandlers={{
                 click: () => {
                   if (onVelgOppdrag) {

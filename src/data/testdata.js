@@ -130,7 +130,7 @@ export const henvendelser = [
         status: 'Ny',
         kortBeskrivelse: 'elbillader',
         onsketJobb: 'montering av elbillader i garasje',
-        befaringTidspunkt: '12.12.2026 10:00',
+        befaringTidspunkt: 'i dag 12:00',
         opprettet: '08:40'
     },
     {
@@ -229,8 +229,8 @@ export const oppdrag = [
         type: 'Befaring',
         tittel: 'Montering av elbillader',
         adresse: 'Bygdøy allé 21',
-        dato: 'I morgen',
-        tidspunkt: '10:00',
+        dato: 'I dag',
+        tidspunkt: '12:00',
         sjekketInnKl: null,
         status: 'Planlagt',
         notatFraBefaring: '',

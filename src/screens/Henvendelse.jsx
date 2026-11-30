@@ -108,8 +108,10 @@ export default function Henvendelse() {
           <Kart
             oppdragListe={kartOppdrag}
             kunderListe={kunder}
+            tilbudListe={tilbud}
             ansattPosisjon={innloggetAnsatt.posisjon}
             aktivtOppdragId={kartOppdrag[0]?.id || null}
+            henvendelseOppdragId={kartOppdrag[0]?.id || null}
             hoyde="210px"
           />
         </div>
