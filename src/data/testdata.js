@@ -11,7 +11,7 @@ export const ansatte = [
         etternavn: 'Nordmann',
         rolle: 'Maler og prosjektleder',
         bedrift: 'OneDev',
-        telefon: '999 66 888',
+        telefon: '400 00 001',
         gpsAktivFra: '8:00',
         gpsAktivTil: '16:00',
         posisjon: { lat: 59.9142, lng: 10.7522 } // Oslo sentrum
@@ -24,7 +24,7 @@ export const ansatte = [
         etternavn: 'Solberg',
         rolle: 'Tømrer',
         bedrift: 'OneDev',
-        telefon: '444 88 666',
+        telefon: '400 00 002',
         gpsAktivFra: '8:00',
         gpsAktivTil: '16:00',
         posisjon: { lat: 59.9225, lng: 10.7594 } // Grünerløkka
@@ -36,7 +36,7 @@ export const ansatte = [
         fornavn: 'Henrik',
         rolle: 'Elektriker',
         bedrift: 'OneDev',
-        telefon: '933 55 123',
+        telefon: '400 00 003',
         gpsAktivFra: '7:00',
         gpsAktivTil: '15:00',
         posisjon: { lat: 59.9288, lng: 10.7145 } // Majorstuen 
@@ -64,7 +64,7 @@ export const kunder = [
         adresse: 'Kirkeveien 5',
         postnummer: '0260',
         poststed: 'Oslo',
-        telefon: '423 45 678',
+        telefon: '400 00 004',
         posisjon: { lat: 59.9261, lng: 10.7131 } // (Posisjonen varierer, avhengig av hvor kunden befinner seg på GPS-en)
     },
     {
@@ -75,7 +75,7 @@ export const kunder = [
         adresse: 'Thorvald Meyers gate 44',
         postnummer: '0552',
         poststed: 'Oslo',
-        telefon: '444 56 789',
+        telefon: '400 00 005',
         posisjon: { lat: 59.9244, lng: 10.7587 } // (Posisjonen varierer, avhengig av hvor kunden befinner seg på GPS-en)
     },
     {
@@ -86,7 +86,7 @@ export const kunder = [
         adresse: 'Bygdøy allé 21',
         postnummer: '0262',
         poststed: 'Oslo',
-        telefon: '455 55 998',
+        telefon: '900 00 001',
         posisjon: { lat: 59.9168, lng: 10.7089 } // (Posisjonen varierer, avhengig av hvor kunden befinner seg på GPS-en)
     },
     {
@@ -97,7 +97,7 @@ export const kunder = [
         adresse: 'Ullevålsveien 35',
         postnummer: '0171',
         poststed: 'Oslo',
-        telefon: '999 87 654',
+        telefon: '900 00 002',
         posisjon: { lat: 59.9269, lng: 10.7376 } // (Posisjonen varierer, avhengig av hvor kunden befinner seg på GPS-en)
     }
 ];
