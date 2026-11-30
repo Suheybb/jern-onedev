@@ -1,16 +1,37 @@
-# React + Vite
+# Jern – OneDev «Dagen i felt»
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Prototype for PRO203 Smidig prosjekt, gruppe Jern. React + Vite.
 
-Currently, two official plugins are available:
+## Kom i gang
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+git clone https://github.com/Suheybb/jern-onedev.git
+cd jern-onedev
+npm install
+npm run dev
+```
 
-## React Compiler
+Åpne http://localhost:5173.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Skjermer og ansvarlige
 
-## Expanding the ESLint configuration
+| Rute | Skjerm | Fil | Ansvarlig |
+|---|---|---|---|
+| `/` | Dagens oversikt | `src/screens/DagensOversikt.jsx` | Suheyb |
+| `/henvendelse` | Henvendelse | `src/screens/Henvendelse.jsx` | Abdikarim |
+| `/befaring` | Befaring | `src/screens/Befaring.jsx` | Abdikarim |
+| `/tilbud` | Kontroller tilbud | `src/screens/KontrollerTilbud.jsx` | Adrian |
+| `/kunde` | Kundens mobil | `src/screens/KundensMobil.jsx` | Adrian |
+| `/bekreftet` | Avtale bekreftet | `src/screens/AvtaleBekreftet.jsx` | Adrian |
+| `/hub` | Huben – kontoret | `src/hub/Hub.jsx` | Mohammed |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Testdata: `src/data/testdata.js` (Oskar)
+- Kart: `src/components/Kart.jsx` (Oskar)
+- Felles mobilramme: `src/components/Mobilramme.jsx`
+- Dokumentasjon: `docs/`
+
+## Regler
+
+- Jobb bare i dine egne filer, så unngår vi konflikter.
+- Kjør `git pull` før du begynner, og commit og push ofte.
+- Ingen passord, nøkler eller ekte personopplysninger i repoet.
