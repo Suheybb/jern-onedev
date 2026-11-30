@@ -10,6 +10,19 @@ import {
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
+// Fargekoding for de ulike statusene
+const STATUS_STIL = {
+  Fullført: { bg: '#DCFCE7', tekst: '#166534' },
+  Bekreftet: { bg: '#DCFCE7', tekst: '#166534' },
+  Pågår: { bg: '#DBEAFE', tekst: '#1E40AF' },
+  Sendt: { bg: '#FEF3C7', tekst: '#92400E' },
+  Planlagt: { bg: '#F3F4F6', tekst: '#374151' }
+};
+
+function hentStatusStil(status) {
+  return STATUS_STIL[status] || { bg: '#F3F4F6', tekst: '#374151' };
+}
+
 // Hjelpekomponent som tilpasser kartutsnittet automatisk slik at alle punkter vises
 function TilpassKartUtsnitt({ punkter }) {
   const map = useMap();
@@ -63,7 +76,7 @@ function lagNummerertNal(nummer, erAktiv = false) {
   });
 }
 
-// Lager blå GPS-prikk for håndverkerens nåværende posisjon (som i Prototype, side 1 og 2)
+// Lager blå GPS-prikk for håndverkerens nåværende posisjon
 const ansattGpsIkon = L.divIcon({
   className: 'custom-gps-dot',
   html: `
@@ -94,31 +107,43 @@ const ansattGpsIkon = L.divIcon({
 export default function Kart({
   oppdragListe = [],
   kunderListe = [],
+  tilbudListe = [],
   ansattPosisjon = null,
   aktivtOppdragId = null,
   onVelgOppdrag = null,
   visRute = true,
   hoyde = '240px'
 }) {
-  // Koble hvert oppdrag med kundens GPS-posisjon og gi det et sekvensielt nummer (1, 2, 3...)
+  // Koble hvert oppdrag med kunde, posisjon og status (fra oppdrag eller tilhørende tilbud)
   const oppdragMedPosisjon = oppdragListe
     .map((oppdrag, index) => {
       const kunde = kunderListe.find((k) => k.id === oppdrag.kundeId);
+      const tilhorendeTilbud = tilbudListe.find((t) => t.oppdragId === oppdrag.id);
       const posisjon = oppdrag.posisjon || kunde?.posisjon;
 
       if (!posisjon) return null;
+
+      // Prioriter oppdragsstatus hvis den er Fullført/Pågår, ellers vis tilbudsstatus (Bekreftet/Sendt) hvis den finnes
+      let visningsStatus = oppdrag.status || 'Planlagt';
+      if (
+        tilhorendeTilbud &&
+        oppdrag.status !== 'Fullført' &&
+        oppdrag.status !== 'Pågår'
+      ) {
+        visningsStatus = tilhorendeTilbud.status;
+      }
 
       return {
         ...oppdrag,
         nummer: index + 1,
         kundeNavn: kunde?.navn || 'Ukjent kunde',
         telefon: kunde?.telefon || '',
+        visningsStatus,
         posisjon
       };
     })
     .filter(Boolean);
 
-  // Samle alle koordinater for rute og automatisk zoom
   const oppdragKoordinater = oppdragMedPosisjon.map((o) => [
     o.posisjon.lat,
     o.posisjon.lng
@@ -128,7 +153,6 @@ export default function Kart({
     ? [[ansattPosisjon.lat, ansattPosisjon.lng], ...oppdragKoordinater]
     : oppdragKoordinater;
 
-  // Standard senter (Oslo sentrum) dersom ingen punkter er sendt inn
   const standardSenter =
     allePunkter.length > 0 ? allePunkter[0] : [59.9142, 10.7522];
 
@@ -158,7 +182,6 @@ export default function Kart({
 
         <TilpassKartUtsnitt punkter={allePunkter} />
 
-        {/* Rute mellom håndverker og dagens oppdrag */}
         {visRute && allePunkter.length > 1 && (
           <Polyline
             positions={allePunkter}
@@ -170,7 +193,6 @@ export default function Kart({
           />
         )}
 
-        {/* Håndverkerens nåværende GPS-posisjon */}
         {ansattPosisjon && (
           <Marker
             position={[ansattPosisjon.lat, ansattPosisjon.lng]}
@@ -184,9 +206,9 @@ export default function Kart({
           </Marker>
         )}
 
-        {/* Nummererte nåler for hvert oppdrag */}
         {oppdragMedPosisjon.map((item) => {
           const erAktiv = item.id === aktivtOppdragId;
+          const statusStil = hentStatusStil(item.visningsStatus);
 
           return (
             <Marker
@@ -202,14 +224,41 @@ export default function Kart({
               }}
             >
               <Popup>
-                <div style={{ minWidth: '150px', fontSize: '13px' }}>
-                  <div style={{ fontWeight: 700, color: '#111827' }}>
-                    #{item.nummer} {item.type}: {item.tittel}
+                <div style={{ minWidth: '170px', fontSize: '13px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '8px',
+                      marginBottom: '4px'
+                    }}
+                  >
+                    <span style={{ fontWeight: 700, color: '#111827' }}>
+                      #{item.nummer} {item.type}
+                    </span>
+                    <span
+                      style={{
+                        backgroundColor: statusStil.bg,
+                        color: statusStil.tekst,
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      {item.visningsStatus}
+                    </span>
+                  </div>
+
+                  <div style={{ fontWeight: 600, color: '#1F2937' }}>
+                    {item.tittel}
                   </div>
                   <div style={{ color: '#4B5563', marginTop: '2px' }}>
                     {item.kundeNavn}
                   </div>
-                  <div style={{ color: '#6B7280' }}>
+                  <div style={{ color: '#6B7280', marginTop: '2px' }}>
                     {item.adresse} • kl. {item.tidspunkt}
                   </div>
                 </div>
