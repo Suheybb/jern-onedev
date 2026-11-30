@@ -1,13 +1,15 @@
+import { useState } from 'react'
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import { useAnsatt } from '../context/AnsattContext.jsx'
-import { henvendelser, kunder, oppdrag } from '../data/testdata.js'
+import { henvendelser, kunder, oppdrag, tilbud } from '../data/testdata.js'
 
 // Skjerm: «Henvendelse» i Figma
 // Ansvarlig: Abdikarim
 // TODO: bygg skjermen slik den ser ut i Figma. Data hentes fra src/data/testdata.js.
 export default function Henvendelse() {
   const { innloggetAnsatt } = useAnsatt()
+  const [erBefaringBekreftet, setErBefaringBekreftet] = useState(false)
 
   // Finn aktiv/ny henvendelse som tilhører den valgte ansatte
   const aktivHenvendelse =
@@ -70,13 +72,13 @@ export default function Henvendelse() {
                 style={{
                   fontSize: '11px',
                   fontWeight: 600,
-                  color: '#DC2626',
-                  backgroundColor: '#FEE2E2',
+                  color: erBefaringBekreftet ? '#166534' : '#DC2626',
+                  backgroundColor: erBefaringBekreftet ? '#DCFCE7' : '#FEE2E2',
                   padding: '2px 10px',
                   borderRadius: '999px'
                 }}
               >
-                {aktivHenvendelse.status}
+                {erBefaringBekreftet ? 'Bekreftet' : aktivHenvendelse.status}
               </span>
             </div>
 
@@ -112,8 +114,30 @@ export default function Henvendelse() {
             ansattPosisjon={innloggetAnsatt.posisjon}
             aktivtOppdragId={kartOppdrag[0]?.id || null}
             henvendelseOppdragId={kartOppdrag[0]?.id || null}
+            befaringBekreftet={erBefaringBekreftet}
             hoyde="210px"
           />
+
+          {/* Bekreft-knapp for befaring */}
+          <button
+            type="button"
+            onClick={() => setErBefaringBekreftet(true)}
+            disabled={erBefaringBekreftet}
+            style={{
+              width: '100%',
+              marginTop: '14px',
+              padding: '12px 16px',
+              borderRadius: '12px',
+              border: erBefaringBekreftet ? '1.5px solid #16A34A' : 'none',
+              backgroundColor: erBefaringBekreftet ? '#DCFCE7' : '#2563EB',
+              color: erBefaringBekreftet ? '#166534' : '#FFFFFF',
+              fontSize: '15px',
+              fontWeight: 600,
+              cursor: erBefaringBekreftet ? 'default' : 'pointer'
+            }}
+          >
+            {erBefaringBekreftet ? '✓ Befaring bekreftet' : 'Bekreft at du kommer'}
+          </button>
         </div>
       ) : (
         <p style={{ color: '#6b7280' }}>
@@ -123,5 +147,3 @@ export default function Henvendelse() {
     </Mobilramme>
   )
 }
-
-

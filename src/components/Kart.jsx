@@ -43,12 +43,30 @@ function TilpassKartUtsnitt({ punkter }) {
 }
 
 // Lager blå dråpeformet nål med tall inni, og rød outline hvis den tilhører en aktiv henvendelse
-function lagNummerertNal(nummer, erAktiv = false, erHenvendelse = false) {
+function lagNummerertNal(
+  nummer,
+  erAktiv = false,
+  erHenvendelse = false,
+  erBefaringBekreftet = false
+) {
   const farge = erAktiv ? '#2563EB' : '#3B82F6';
   const skalering = erAktiv || erHenvendelse ? 'scale(1.12)' : 'scale(1)';
-  const skygge = erHenvendelse
-    ? 'drop-shadow(0 0 6px rgba(220, 38, 38, 0.65))'
-    : 'drop-shadow(0 3px 5px rgba(37, 99, 235, 0.35))';
+
+  let outlineFarge = 'none';
+  let outlineBredde = '0';
+  let skygge = 'drop-shadow(0 3px 5px rgba(37, 99, 235, 0.35))';
+
+  if (erHenvendelse) {
+    if (erBefaringBekreftet) {
+      outlineFarge = '#16A34A'; // Grønn outline når bekreftet
+      outlineBredde = '2.5';
+      skygge = 'drop-shadow(0 0 6px rgba(22, 163, 74, 0.65))';
+    } else {
+      outlineFarge = '#DC2626'; // Rød outline før bekreftelse
+      outlineBredde = '2.5';
+      skygge = 'drop-shadow(0 0 6px rgba(220, 38, 38, 0.65))';
+    }
+  }
 
   return L.divIcon({
     className: 'custom-numbered-pin',
@@ -63,8 +81,8 @@ function lagNummerertNal(nummer, erAktiv = false, erHenvendelse = false) {
           <path
             d="M16 0C7.163 0 0 7.163 0 16c0 11.2 16 24 16 24s16-12.8 16-24C32 7.163 24.837 0 16 0z"
             fill="${farge}"
-            stroke="${erHenvendelse ? '#DC2626' : 'none'}"
-            stroke-width="${erHenvendelse ? '2.5' : '0'}"
+            stroke="${outlineFarge}"
+            stroke-width="${outlineBredde}"
           />
           <text
             x="16"
@@ -119,6 +137,7 @@ export default function Kart({
   ansattPosisjon = null,
   aktivtOppdragId = null,
   henvendelseOppdragId = null,
+  befaringBekreftet = false,
   onVelgOppdrag = null,
   visRute = true,
   hoyde = '240px'
@@ -224,7 +243,12 @@ export default function Kart({
             <Marker
               key={item.id}
               position={[item.posisjon.lat, item.posisjon.lng]}
-              icon={lagNummerertNal(item.nummer, erAktiv, erHenvendelse)}
+              icon={lagNummerertNal(
+                item.nummer,
+                erAktiv,
+                erHenvendelse,
+                befaringBekreftet
+              )}
               eventHandlers={{
                 click: () => {
                   if (onVelgOppdrag) {
