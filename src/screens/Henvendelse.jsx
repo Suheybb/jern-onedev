@@ -106,7 +106,7 @@ export default function Henvendelse() {
             </p>
           </div>
 
-          {/* Kart for valgt ansatt og kundens adresse */}
+{/* Kart for valgt ansatt og kundens adresse */}
           <Kart
             oppdragListe={kartOppdrag}
             kunderListe={kunder}
@@ -118,26 +118,40 @@ export default function Henvendelse() {
             hoyde="210px"
           />
 
-          {/* Bekreft-knapp for befaring */}
-          <button
-            type="button"
-            onClick={() => setErBefaringBekreftet(true)}
-            disabled={erBefaringBekreftet}
-            style={{
-              width: '100%',
-              marginTop: '14px',
-              padding: '12px 16px',
-              borderRadius: '12px',
-              border: erBefaringBekreftet ? '1.5px solid #16A34A' : 'none',
-              backgroundColor: erBefaringBekreftet ? '#DCFCE7' : '#2563EB',
-              color: erBefaringBekreftet ? '#166534' : '#FFFFFF',
-              fontSize: '15px',
-              fontWeight: 600,
-              cursor: erBefaringBekreftet ? 'default' : 'pointer'
-            }}
-          >
-            {erBefaringBekreftet ? '✓ Befaring bekreftet' : 'Bekreft at du kommer'}
-          </button>
+          {/* Grønn statusmelding og Bekreft / Kan ikke komme-knapp */}
+          <div style={{ marginTop: '14px' }}>
+            {erBefaringBekreftet && (
+              <p
+                style={{
+                  margin: '0 0 8px 0',
+                  textAlign: 'center',
+                  color: '#16A34A',
+                  fontSize: '14px',
+                  fontWeight: 600
+                }}
+              >
+                ✓ Bekreftet
+              </p>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setErBefaringBekreftet((prev) => !prev)}
+              style={{
+                width: '100%',
+                padding: '12px 16px',
+                borderRadius: '12px',
+                border: erBefaringBekreftet ? '1.5px solid #DC2626' : 'none',
+                backgroundColor: erBefaringBekreftet ? '#FEE2E2' : '#2563EB',
+                color: erBefaringBekreftet ? '#DC2626' : '#FFFFFF',
+                fontSize: '15px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              {erBefaringBekreftet ? 'Kan ikke komme' : 'Bekreft'}
+            </button>
+          </div>
         </div>
       ) : (
         <p style={{ color: '#6b7280' }}>
