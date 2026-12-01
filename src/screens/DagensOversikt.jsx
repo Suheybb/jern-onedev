@@ -5,7 +5,12 @@ import { kunder, oppdrag, tilbud } from '../data/testdata.js'
 
 // Skjerm: «Dagens oversikt» i Figma
 // Ansvarlig: Suheyb
-// TODO: bygg skjermen slik den ser ut i Figma. Data hentes fra src/data/testdata.js.
+
+const statusFarger = {
+  'Pågår': { bg: '#DBEAFE', tekst: '#1D4ED8' },
+  'Planlagt': { bg: '#F3F4F6', tekst: '#374151' },
+  'Fullført': { bg: '#DCFCE7', tekst: '#15803D' }
+}
 
 export default function DagensOversikt() {
   const { innloggetAnsatt, byttAnsatt, ansatte, bekreftedeHenvendelser } = useAnsatt()
@@ -14,8 +19,8 @@ export default function DagensOversikt() {
     (o) => o.ansattId === innloggetAnsatt.id && o.dato === 'I dag'
   )
   const erDagensHenvendelseBekreftet = dagensOppdrag.some(
-  (o) => o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
-)
+    (o) => o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
+  )
 
   return (
     <Mobilramme tittel="Dagens oversikt" knapp={{ tekst: 'Åpne henvendelse', til: '/henvendelse' }}>
@@ -61,6 +66,90 @@ export default function DagensOversikt() {
         befaringBekreftet={erDagensHenvendelseBekreftet}
         hoyde="240px"
       />
+
+      <h3 style={{ margin: '16px 0 8px 0', fontSize: '16px' }}>
+        Dagens jobber ({dagensOppdrag.length})
+      </h3>
+
+      {dagensOppdrag.length === 0 && (
+        <p style={{ fontSize: '13px', color: '#6b7280' }}>Ingen oppdrag i dag.</p>
+      )}
+
+      {dagensOppdrag.map((o, i) => {
+        const kunde = kunder.find((k) => k.id === o.kundeId)
+        const farge = statusFarger[o.status] || statusFarger['Planlagt']
+        const bekreftet = o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
+
+        return (
+          <div
+            key={o.id}
+            style={{
+              display: 'flex',
+              gap: '12px',
+              padding: '12px',
+              border: '1px solid #E5E7EB',
+              borderRadius: '12px',
+              marginBottom: '8px',
+              backgroundColor: '#FFFFFF'
+            }}
+          >
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '50%',
+                backgroundColor: '#111827',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '13px',
+                fontWeight: 600,
+                flexShrink: 0
+              }}
+            >
+              {i + 1}
+            </div>
+
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <strong style={{ fontSize: '14px' }}>
+                  {o.tidspunkt} · {o.tittel}
+                </strong>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                    backgroundColor: farge.bg,
+                    color: farge.tekst,
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {o.status}
+                </span>
+              </div>
+
+              <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#6b7280' }}>
+                {o.type} · {kunde?.navn} · {o.adresse}
+              </p>
+
+              {o.sjekketInnKl && (
+                <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#6b7280' }}>
+                  Sjekket inn kl. {o.sjekketInnKl}
+                </p>
+              )}
+
+              {bekreftet && (
+                <p style={{ margin: '4px 0 0 0', fontSize: '12px', fontWeight: 600, color: '#15803D' }}>
+                  Befaring bekreftet
+                </p>
+              )}
+            </div>
+          </div>
+        )
+      })}
     </Mobilramme>
   )
 }
