@@ -8,14 +8,22 @@ import { henvendelser, kunder, oppdrag, tilbud } from '../data/testdata.js'
 // Ansvarlig: Abdikarim
 // TODO: bygg skjermen slik den ser ut i Figma. Data hentes fra src/data/testdata.js.
 export default function Henvendelse() {
-  const { innloggetAnsatt } = useAnsatt()
-  const [erBefaringBekreftet, setErBefaringBekreftet] = useState(false)
+  const {
+    innloggetAnsatt,
+    bekreftedeHenvendelser,
+    toggleBekreftHenvendelse
+  } = useAnsatt()
 
   // Finn aktiv/ny henvendelse som tilhører den valgte ansatte
   const aktivHenvendelse =
     henvendelser.find(
       (h) => h.ansattId === innloggetAnsatt.id && h.status === 'Ny'
     ) || henvendelser.find((h) => h.ansattId === innloggetAnsatt.id)
+
+  // Sjekk om akkurat denne henvendelsen er bekreftet i global state
+  const erBefaringBekreftet = Boolean(
+    aktivHenvendelse && bekreftedeHenvendelser[aktivHenvendelse.id]
+  )
 
   const kunde = kunder.find((k) => k.id === aktivHenvendelse?.kundeId)
 
@@ -106,7 +114,7 @@ export default function Henvendelse() {
             </p>
           </div>
 
-{/* Kart for valgt ansatt og kundens adresse */}
+          {/* Kart for valgt ansatt og kundens adresse */}
           <Kart
             oppdragListe={kartOppdrag}
             kunderListe={kunder}
@@ -136,7 +144,7 @@ export default function Henvendelse() {
 
             <button
               type="button"
-              onClick={() => setErBefaringBekreftet((prev) => !prev)}
+              onClick={() => toggleBekreftHenvendelse(aktivHenvendelse.id)}
               style={{
                 width: '100%',
                 padding: '12px 16px',

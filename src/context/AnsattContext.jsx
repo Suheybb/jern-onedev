@@ -4,9 +4,18 @@ import { ansatte } from '../data/testdata.js';
 const AnsattContext = createContext();
 
 export function AnsattProvider({ children }) {
-  // Hent lagret ansatt fra localStorage, eller bruk første ansatt (Ola) som standard
   const [valgtAnsattId, setValgtAnsattId] = useState(() => {
     return localStorage.getItem('valgtAnsattId') || ansatte[0]?.id;
+  });
+
+  // Lagrer hvilke henvendelser som er bekreftet, f.eks. { "h1": true }
+  const [bekreftedeHenvendelser, setBekreftedeHenvendelser] = useState(() => {
+    try {
+      const lagret = localStorage.getItem('bekreftedeHenvendelser');
+      return lagret ? JSON.parse(lagret) : {};
+    } catch {
+      return {};
+    }
   });
 
   const innloggetAnsatt =
@@ -17,8 +26,28 @@ export function AnsattProvider({ children }) {
     localStorage.setItem('valgtAnsattId', nyId);
   }
 
+  function toggleBekreftHenvendelse(henvendelseId) {
+    if (!henvendelseId) return;
+    setBekreftedeHenvendelser((prev) => {
+      const oppdatert = {
+        ...prev,
+        [henvendelseId]: !prev[henvendelseId]
+      };
+      localStorage.setItem('bekreftedeHenvendelser', JSON.stringify(oppdatert));
+      return oppdatert;
+    });
+  }
+
   return (
-    <AnsattContext.Provider value={{ innloggetAnsatt, byttAnsatt, ansatte }}>
+    <AnsattContext.Provider
+      value={{
+        innloggetAnsatt,
+        byttAnsatt,
+        ansatte,
+        bekreftedeHenvendelser,
+        toggleBekreftHenvendelse
+      }}
+    >
       {children}
     </AnsattContext.Provider>
   );

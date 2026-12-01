@@ -1,14 +1,21 @@
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import { useAnsatt } from '../context/AnsattContext.jsx'
-import { kunder, oppdrag } from '../data/testdata.js'
+import { kunder, oppdrag, tilbud } from '../data/testdata.js'
+
+// Skjerm: «Dagens oversikt» i Figma
+// Ansvarlig: Suheyb
+// TODO: bygg skjermen slik den ser ut i Figma. Data hentes fra src/data/testdata.js.
 
 export default function DagensOversikt() {
-  const { innloggetAnsatt, byttAnsatt, ansatte } = useAnsatt()
+  const { innloggetAnsatt, byttAnsatt, ansatte, bekreftedeHenvendelser } = useAnsatt()
 
   const dagensOppdrag = oppdrag.filter(
     (o) => o.ansattId === innloggetAnsatt.id && o.dato === 'I dag'
   )
+  const erDagensHenvendelseBekreftet = dagensOppdrag.some(
+  (o) => o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
+)
 
   return (
     <Mobilramme tittel="Dagens oversikt" knapp={{ tekst: 'Åpne henvendelse', til: '/henvendelse' }}>
@@ -48,8 +55,10 @@ export default function DagensOversikt() {
       <Kart
         oppdragListe={dagensOppdrag}
         kunderListe={kunder}
+        tilbudListe={tilbud}
         ansattPosisjon={innloggetAnsatt.posisjon}
         aktivtOppdragId={dagensOppdrag[0]?.id || null}
+        befaringBekreftet={erDagensHenvendelseBekreftet}
         hoyde="240px"
       />
     </Mobilramme>
