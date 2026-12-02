@@ -45,7 +45,8 @@ function ventetid(klokkeslett) {
   const [timer, minutter] = klokkeslett.split(":");
   const opprettet = new Date();
   opprettet.setHours(timer, minutter, 0);
-  const antallTimer = Math.floor((new Date() - opprettet) / 3600000);
+  let antallTimer = Math.floor((new Date() - opprettet) / 3600000);
+  if (antallTimer < 0) antallTimer += 24;
   return antallTimer < 1 ? "Venter < 1 t" : `Venter ${antallTimer} t`;
 }
 
