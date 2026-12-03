@@ -8,11 +8,12 @@ Her går vi gjennom hvilke personopplysninger appen og huben behandler, hvorfor 
 
 | Opplysning | Hvem den gjelder | Hvorfor vi trenger den | Hvem ser den | Hvor lenge lagres den |
 |---|---|---|---|---|
-| Navn | Kunde | For å vite hvem jobben er for | Håndverkeren på jobben og kontoret | Så lenge kundeforholdet varer *(forslag)* |
-| Adresse | Kunde | For å finne frem til befaringen | Håndverkeren på jobben og kontoret | Så lenge kundeforholdet varer *(forslag)* |
-| Telefonnummer | Kunde | For å ringe og sende tilbud på SMS | Håndverkeren på jobben og kontoret | Så lenge kundeforholdet varer *(forslag)* |
-| Tilbud og pris | Kunde | For å sende og bekrefte avtalen | Håndverkeren på jobben og kontoret | Etter regnskapsreglene *(må sjekkes)* |
-| Posisjon | Ansatt | For å vise at den ansatte er på jobb hos kunden | Bare kontoret, og bare som status | Slettes samme dag *(forslag)* |
+| Navn | Kunde | For å vite hvem jobben er for | Håndverkeren på jobben, kontoret og admin | Så lenge kundeforholdet varer *(forslag)* |
+| Adresse | Kunde | For å finne frem til befaringen | Håndverkeren på jobben, kontoret og admin | Så lenge kundeforholdet varer *(forslag)* |
+| Telefonnummer | Kunde | For å ringe og sende tilbud på SMS | Håndverkeren på jobben, kontoret og admin | Så lenge kundeforholdet varer *(forslag)* |
+| Tilbud og pris | Kunde | For å sende og bekrefte avtalen | Håndverkeren på jobben, kontoret, admin og kunden selv | Etter regnskapsreglene *(må sjekkes)* |
+| Ansattes navn og jobbstatus | Ansatt | Kontoret må se hvem som har hvilken jobb | Kontoret, admin og den ansatte selv. Håndverkeren ser bare egne jobber | — |
+| Posisjon | Ansatt | For å vise at den ansatte er på jobb hos kunden | Den ansatte selv, og kontoret og admin bare som status | Slettes samme dag *(forslag)* |
 
 ## Posisjonen til de ansatte
 
