@@ -142,7 +142,7 @@ export const henvendelser = [
         onsketJobb: 'helsparkling og maling av soverom',
         befaringTidspunkt: '02.12.2026 11:00',
         opprettet: 'I går'
-    }
+    },
 ];
 
 export const oppdrag = [
@@ -311,7 +311,7 @@ export const tilbud = [
         smsTekst:
             'Hei Andreas! Tilbud fra Ola (OneDev): Maling av stue, 2 strøk, 18 500 kr, oppstart uke 50. Svar OK for å bekrefte.',
         sendtTidspunkt: '10:40',
-        status: 'Bekreftet',
+        status: 'Ny',
         kundeSvar: 'OK',
         bekreftelseMelding: 'Takk! Avtalen er bekreftet. Ola starter uke 50.'
   },
@@ -327,7 +327,7 @@ export const tilbud = [
         smsTekst:
             'Hei Maja! Tilbud fra Ola (OneDev): Maling av entré og trappeoppgang, 15 000 kr, oppstart 04.12.2026. Svar OK for å bekrefte.',
         sendtTidspunkt: 'I går 15:12',
-        status: 'Bekreftet',
+        status: 'Ny',
         kundeSvar: 'OK',
         bekreftelseMelding: 'Takk! Avtalen er bekreftet. Ola starter 04.12.2026.'
   },
@@ -343,7 +343,7 @@ export const tilbud = [
         smsTekst:
             'Hei Lukas! Tilbud fra Ola (OneDev): Helsparkling og maling av soverom, 28 000 kr, oppstart i morgen 09:00. Svar OK for å bekrefte.',
         sendtTidspunkt: 'I går 12:05',
-        status: 'Bekreftet',
+        status: 'Ny',
         kundeSvar: 'OK',
         bekreftelseMelding: 'Takk! Avtalen er bekreftet. Ola starter i morgen 09:00.'
   },
@@ -359,7 +359,7 @@ export const tilbud = [
         smsTekst:
             'Hei Andreas! Tilbud fra Henrik (OneDev): Montering av 6 LED-spotter og 2 dimmere, 13 500 kr, oppstart torsdag 08:00. Svar OK for å bekrefte.',
         sendtTidspunkt: '08:10',
-        status: 'Sendt',
+        status: 'Ny',
         kundeSvar: null,
         bekreftelseMelding: null
   }
