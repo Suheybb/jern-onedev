@@ -1,33 +1,32 @@
-import { useState } from 'react'
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import { useAnsatt } from '../context/AnsattContext.jsx'
 import { henvendelser, kunder, oppdrag, tilbud } from '../data/testdata.js'
 
-// Skjerm: «Henvendelse» i Figma
 // Ansvarlig: Abdikarim
-// TODO: bygg skjermen slik den ser ut i Figma. Data hentes fra src/data/testdata.js.
 export default function Henvendelse() {
   const {
     innloggetAnsatt,
     bekreftedeHenvendelser,
-    toggleBekreftHenvendelse
+    settOppmoteSvar
   } = useAnsatt()
 
-  // Finn aktiv/ny henvendelse som tilhører den valgte ansatte
   const aktivHenvendelse =
     henvendelser.find(
       (h) => h.ansattId === innloggetAnsatt.id && h.status === 'Ny'
     ) || henvendelser.find((h) => h.ansattId === innloggetAnsatt.id)
 
-  // Sjekk om akkurat denne henvendelsen er bekreftet i global state
-  const erBefaringBekreftet = Boolean(
-    aktivHenvendelse && bekreftedeHenvendelser[aktivHenvendelse.id]
+  const oppmoteSvar = aktivHenvendelse
+    ? bekreftedeHenvendelser[aktivHenvendelse.id]
+    : undefined
+
+  const erBefaringBekreftet = oppmoteSvar === true
+  const kanIkkeKomme = oppmoteSvar === false
+
+  const kunde = kunder.find(
+    (k) => k.id === aktivHenvendelse?.kundeId
   )
 
-  const kunde = kunder.find((k) => k.id === aktivHenvendelse?.kundeId)
-
-  // Finn tilhørende oppdrag slik at kartnålen får riktig ID og detaljer
   const tilhorendeOppdrag = oppdrag.find(
     (o) => o.henvendelseId === aktivHenvendelse?.id
   )
@@ -47,74 +46,100 @@ export default function Henvendelse() {
         ]
       : []
 
+  const statusTekst = erBefaringBekreftet
+    ? 'Bekreftet'
+    : kanIkkeKomme
+      ? 'Kan ikke komme'
+      : aktivHenvendelse?.status || 'Ny'
+
   return (
     <Mobilramme
       tittel="Ny henvendelse"
       tilbake
-      knapp={{ tekst: 'Start befaring', til: '/befaring' }}
+      knapp={
+        aktivHenvendelse && kunde && erBefaringBekreftet
+          ? { tekst: 'Start befaring', til: '/befaring' }
+          : undefined
+      }
     >
       {aktivHenvendelse && kunde ? (
         <div>
           {/* Kundekort */}
-          <div
-            style={{
-              backgroundColor: '#F9FAFB',
-              borderRadius: '14px',
-              padding: '14px 16px',
-              marginBottom: '14px',
-              border: '1px solid #E5E7EB'
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '4px'
-              }}
-            >
-              <span style={{ fontSize: '11px', fontWeight: 600, color: '#6B7280' }}>
-                KUNDE
-              </span>
+          <div style={styles.kundekort}>
+            <div style={styles.kundekortTopp}>
+              <span style={styles.etikett}>KUNDE</span>
+
               <span
                 style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  color: erBefaringBekreftet ? '#166534' : '#DC2626',
-                  backgroundColor: erBefaringBekreftet ? '#DCFCE7' : '#FEE2E2',
-                  padding: '2px 10px',
-                  borderRadius: '999px'
+                  ...styles.statusmerke,
+                  color: erBefaringBekreftet ? '#166534' : '#B91C1C',
+                  backgroundColor: erBefaringBekreftet
+                    ? '#DCFCE7'
+                    : '#FEE2E2'
                 }}
               >
-                {erBefaringBekreftet ? 'Bekreftet' : aktivHenvendelse.status}
+                {statusTekst}
               </span>
             </div>
 
-            <h3 style={{ margin: '0 0 4px 0', fontSize: '18px', color: '#111827' }}>
-              {kunde.navn}
-            </h3>
-            <p style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#4B5563' }}>
-              {kunde.adresse}
-            </p>
+            <h2 style={styles.kundenavn}>{kunde.navn}</h2>
+
+            <p style={styles.adresse}>{kunde.adresse}</p>
+
             <a
               href={`tel:${kunde.telefon.replace(/\s+/g, '')}`}
-              style={{ fontSize: '14px', color: '#2563EB', textDecoration: 'none' }}
+              style={styles.telefon}
             >
               {kunde.telefon}
             </a>
           </div>
 
-          {/* Jobbønske og tidspunkt */}
-          <div style={{ marginBottom: '14px' }}>
-            <p style={{ margin: '0 0 4px 0', fontSize: '15px', fontWeight: 600, color: '#111827' }}>
-              Ønsker: {aktivHenvendelse.onsketJobb}
+          {/* Ønsket arbeid */}
+          <section
+            aria-labelledby="onsket-arbeid-tittel"
+            style={styles.arbeidskort}
+          >
+            <h2
+              id="onsket-arbeid-tittel"
+              style={styles.arbeidstittel}
+            >
+              Ønsket arbeid
+            </h2>
+
+            <p style={styles.arbeidsbeskrivelse}>
+              {aktivHenvendelse.onsketJobb ||
+                'Arbeidsbeskrivelse er ikke oppgitt.'}
             </p>
-            <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
-              Befaring: {aktivHenvendelse.befaringTidspunkt}
+
+            <p style={styles.befaringstid}>
+              Avtalt befaring:{' '}
+              {aktivHenvendelse.befaringTidspunkt ||
+                'Tidspunkt må avtales'}
             </p>
+          </section>
+
+          {/* Kontakt og veibeskrivelse */}
+          <div style={styles.kontaktknapper}>
+            <a
+              href={`tel:${kunde.telefon.replace(/\s+/g, '')}`}
+              style={styles.kontaktknapp}
+            >
+              Ring kunden
+            </a>
+
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                `${kunde.adresse}, ${kunde.postnummer} ${kunde.poststed}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={styles.kontaktknapp}
+            >
+              Vis vei
+            </a>
           </div>
 
-          {/* Kart for valgt ansatt og kundens adresse */}
+          {/* Kart */}
           <Kart
             oppdragListe={kartOppdrag}
             kunderListe={kunder}
@@ -126,46 +151,206 @@ export default function Henvendelse() {
             hoyde="210px"
           />
 
-          {/* Grønn statusmelding og Bekreft / Kan ikke komme-knapp */}
-          <div style={{ marginTop: '14px' }}>
-            {erBefaringBekreftet && (
-              <p
-                style={{
-                  margin: '0 0 8px 0',
-                  textAlign: 'center',
-                  color: '#16A34A',
-                  fontSize: '14px',
-                  fontWeight: 600
-                }}
-              >
-                ✓ Bekreftet
-              </p>
-            )}
-
-            <button
-              type="button"
-              onClick={() => toggleBekreftHenvendelse(aktivHenvendelse.id)}
+          {/* Svar på oppmøte */}
+          <div style={styles.oppmote}>
+            <p
+              role="status"
               style={{
-                width: '100%',
-                padding: '12px 16px',
-                borderRadius: '12px',
-                border: erBefaringBekreftet ? '1.5px solid #DC2626' : 'none',
-                backgroundColor: erBefaringBekreftet ? '#FEE2E2' : '#2563EB',
-                color: erBefaringBekreftet ? '#DC2626' : '#FFFFFF',
-                fontSize: '15px',
-                fontWeight: 600,
-                cursor: 'pointer'
+                ...styles.statusmelding,
+                color: erBefaringBekreftet
+                  ? '#166534'
+                  : kanIkkeKomme
+                    ? '#B91C1C'
+                    : '#4B5563'
               }}
             >
-              {erBefaringBekreftet ? 'Kan ikke komme' : 'Bekreft'}
-            </button>
+              {erBefaringBekreftet
+                ? '✓ Oppmøte bekreftet'
+                : kanIkkeKomme
+                  ? 'Du har meldt at du ikke kan komme.'
+                  : 'Velg om du kan møte til befaringen.'}
+            </p>
+
+            <div style={styles.svarknapper}>
+              <button
+                type="button"
+                onClick={() =>
+                  settOppmoteSvar(aktivHenvendelse.id, true)
+                }
+                disabled={erBefaringBekreftet}
+                style={{
+                  ...styles.bekreftKnapp,
+                  opacity: erBefaringBekreftet ? 0.6 : 1,
+                  cursor: erBefaringBekreftet ? 'default' : 'pointer'
+                }}
+              >
+                Bekreft oppmøte
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  settOppmoteSvar(aktivHenvendelse.id, false)
+                }
+                disabled={kanIkkeKomme}
+                style={{
+                  ...styles.avslaKnapp,
+                  backgroundColor: kanIkkeKomme
+                    ? '#FEE2E2'
+                    : '#FFFFFF',
+                  opacity: kanIkkeKomme ? 0.6 : 1,
+                  cursor: kanIkkeKomme ? 'default' : 'pointer'
+                }}
+              >
+                Kan ikke komme
+              </button>
+            </div>
           </div>
         </div>
       ) : (
-        <p style={{ color: '#6b7280' }}>
-          Ingen nye henvendelser for {innloggetAnsatt.navn}.
+        <p style={styles.tomMelding}>
+          Ingen henvendelser funnet for {innloggetAnsatt.navn}.
         </p>
       )}
     </Mobilramme>
   )
+}
+
+const styles = {
+  kundekort: {
+    backgroundColor: '#F9FAFB',
+    borderRadius: '14px',
+    padding: '14px 16px',
+    marginBottom: '14px',
+    border: '1px solid #E5E7EB'
+  },
+
+  kundekortTopp: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '8px',
+    marginBottom: '4px'
+  },
+
+  etikett: {
+    fontSize: '11px',
+    fontWeight: 600,
+    color: '#6B7280'
+  },
+
+  statusmerke: {
+    fontSize: '11px',
+    fontWeight: 600,
+    padding: '2px 10px',
+    borderRadius: '999px'
+  },
+
+  kundenavn: {
+    margin: '0 0 4px',
+    fontSize: '18px',
+    color: '#111827'
+  },
+
+  adresse: {
+    margin: '0 0 4px',
+    fontSize: '14px',
+    color: '#4B5563'
+  },
+
+  telefon: {
+    fontSize: '14px',
+    color: '#2563EB',
+    textDecoration: 'none'
+  },
+
+  arbeidskort: {
+    marginBottom: '14px',
+    padding: '16px',
+    borderRadius: '14px',
+    border: '1px solid #BFDBFE',
+    borderLeft: '4px solid #2563EB',
+    backgroundColor: '#EFF6FF'
+  },
+
+  arbeidstittel: {
+    margin: '0 0 8px',
+    fontSize: '18px',
+    color: '#111827'
+  },
+
+  arbeidsbeskrivelse: {
+    margin: '0 0 12px',
+    fontSize: '16px',
+    lineHeight: 1.6,
+    whiteSpace: 'pre-wrap',
+    overflowWrap: 'anywhere'
+  },
+
+  befaringstid: {
+    margin: 0,
+    fontSize: '13px',
+    color: '#4B5563'
+  },
+
+  kontaktknapper: {
+    display: 'flex',
+    gap: '10px',
+    marginBottom: '14px'
+  },
+
+  kontaktknapp: {
+    flex: 1,
+    textAlign: 'center',
+    padding: '12px 8px',
+    borderRadius: '10px',
+    border: '1px solid #BFDBFE',
+    color: '#1D4ED8',
+    textDecoration: 'none',
+    fontWeight: 600
+  },
+
+  oppmote: {
+    marginTop: '14px',
+    marginBottom: '20px'
+  },
+
+  statusmelding: {
+    margin: '0 0 12px',
+    textAlign: 'center',
+    fontSize: '14px',
+    fontWeight: 600
+  },
+
+  svarknapper: {
+    display: 'grid',
+    gap: '10px'
+  },
+
+  bekreftKnapp: {
+    width: '100%',
+    minHeight: '46px',
+    padding: '12px 16px',
+    borderRadius: '12px',
+    border: 'none',
+    backgroundColor: '#2563EB',
+    color: '#FFFFFF',
+    fontSize: '15px',
+    fontWeight: 600
+  },
+
+  avslaKnapp: {
+    width: '100%',
+    minHeight: '46px',
+    padding: '12px 16px',
+    borderRadius: '12px',
+    border: '1px solid #DC2626',
+    color: '#B91C1C',
+    fontSize: '15px',
+    fontWeight: 600
+  },
+
+  tomMelding: {
+    color: '#6B7280'
+  }
 }
