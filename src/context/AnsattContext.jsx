@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { ansatte } from '../data/testdata.js';
 
 const AnsattContext = createContext();
@@ -26,26 +26,45 @@ export function AnsattProvider({ children }) {
     localStorage.setItem('valgtAnsattId', nyId);
   }
 
-  function toggleBekreftHenvendelse(henvendelseId) {
-    if (!henvendelseId) return;
-    setBekreftedeHenvendelser((prev) => {
-      const oppdatert = {
-        ...prev,
-        [henvendelseId]: !prev[henvendelseId]
-      };
-      localStorage.setItem('bekreftedeHenvendelser', JSON.stringify(oppdatert));
-      return oppdatert;
-    });
+function settOppmoteSvar(henvendelseId, kanKomme) {
+  if (!henvendelseId || typeof kanKomme !== 'boolean') return;
+
+  setBekreftedeHenvendelser((prev) => ({
+    ...prev,
+    [henvendelseId]: kanKomme
+  }));
+}
+
+// Beholdes for eventuelle andre skjermer som bruker funksjonen.
+function toggleBekreftHenvendelse(henvendelseId) {
+  if (!henvendelseId) return;
+
+  setBekreftedeHenvendelser((prev) => ({
+    ...prev,
+    [henvendelseId]: !prev[henvendelseId]
+  }));
+}
+
+useEffect(() => {
+  try {
+    localStorage.setItem(
+      'bekreftedeHenvendelser',
+      JSON.stringify(bekreftedeHenvendelser)
+    );
+  } catch {
+    console.warn('Kunne ikke lagre oppmøtesvaret på enheten.');
   }
+}, [bekreftedeHenvendelser]);
 
   return (
     <AnsattContext.Provider
       value={{
-        innloggetAnsatt,
-        byttAnsatt,
-        ansatte,
-        bekreftedeHenvendelser,
-        toggleBekreftHenvendelse
+  innloggetAnsatt,
+  byttAnsatt,
+  ansatte,
+  bekreftedeHenvendelser,
+  toggleBekreftHenvendelse,
+  settOppmoteSvar
       }}
     >
       {children}
