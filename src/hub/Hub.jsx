@@ -19,6 +19,7 @@ const GRONN = "#16a34a";
 // Tekst og farge for hver status
 const STATUSER = {
   Ny: { tekst: "Ny henvendelse", farge: ROD, bakgrunn: "#fef2f2" },
+  "Ikke sendt": { tekst: "Ikke sendt", farge: "#6b7280", bakgrunn: "#f3f4f6" },
   Sendt: { tekst: "Tilbud sendt", farge: BLA, bakgrunn: "#eff6ff" },
   Bekreftet: { tekst: "Avtale landet", farge: "#15803d", bakgrunn: "#f0fdf4" },
   Spørsmål: {
@@ -88,7 +89,10 @@ export default function Hub() {
     jobb: t.arbeid,
     ansatt: ansattnavn(t.ansattId),
     pris: t.pris,
-    status: lagretStatus[t.id] || t.status,
+    status:
+      (lagretStatus[t.id] || t.status) === "Ny"
+        ? "Ikke sendt"
+        : lagretStatus[t.id] || t.status,
   }));
 
   // Tallkortene telles fra samme liste som tabellen, så de alltid stemmer
