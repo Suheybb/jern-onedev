@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
+import { AVTALE_LANDET, hentLagredeTilbudsstatuser, normaliserTilbudsstatus } from '../data/statuser.js'
 import { tilbud } from '../data/testdata.js'
 
 const nok = new Intl.NumberFormat('nb-NO', {
@@ -10,12 +11,7 @@ const nok = new Intl.NumberFormat('nb-NO', {
 })
 
 function erBekreftet(tilbudId) {
-  try {
-    const statuser = JSON.parse(localStorage.getItem('tilbudStatus'))
-    return statuser?.[tilbudId] === 'Bekreftet'
-  } catch {
-    return false
-  }
+  return normaliserTilbudsstatus(hentLagredeTilbudsstatuser()[tilbudId]) === AVTALE_LANDET
 }
 
 export default function AvtaleBekreftet() {
@@ -37,7 +33,7 @@ export default function AvtaleBekreftet() {
     <Mobilramme tittel="Avtale bekreftet" knapp={oversikt}>
       <section style={styles.bekreftelse} aria-labelledby="avtale-status">
         <span aria-hidden="true" style={styles.hake}>✓</span>
-        <h2 id="avtale-status" style={styles.overskrift}>Avtale landet!</h2>
+        <h2 id="avtale-status" style={styles.overskrift}>{AVTALE_LANDET}!</h2>
         <p style={styles.oppstart}>Oppstart: {avtale.oppstart}</p>
       </section>
 

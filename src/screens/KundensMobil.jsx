@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
+import { AVTALE_LANDET, hentLagredeTilbudsstatuser } from '../data/statuser.js'
 import { tilbud } from '../data/testdata.js'
 
 // Skjerm: «Kundens mobil» i Figma
@@ -9,14 +10,8 @@ import { tilbud } from '../data/testdata.js'
 // steg 0 = tilbudet er mottatt, 1 = kunden har svart OK, 2 = bekreftelsen er mottatt
 
 // Lagrer status i localStorage under 'tilbudStatus' (avtalt med huben).
-// Verdiene må skrives nøyaktig: "Sendt", "Bekreftet", "Spørsmål", "Ikke aktuell".
 function lagreStatus(id, status) {
-  let alle = {}
-  try {
-    alle = JSON.parse(localStorage.getItem('tilbudStatus')) ?? {}
-  } catch {
-    alle = {}
-  }
+  const alle = hentLagredeTilbudsstatuser()
   alle[id] = status
   localStorage.setItem('tilbudStatus', JSON.stringify(alle))
 }
@@ -57,7 +52,7 @@ export default function KundensMobil() {
 
   function svarOK() {
     if (steg !== 0) return // hindrer dobbeltrykk
-    lagreStatus(valgt.id, 'Bekreftet')
+    lagreStatus(valgt.id, AVTALE_LANDET)
     setSteg(1)
   }
 
