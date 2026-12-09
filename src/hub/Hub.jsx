@@ -7,38 +7,19 @@ import {
   tilbud,
 } from "../data/testdata.js";
 
-// Huben for kontoret (oppgave 4) – Mohammed
-// Avtalt med Adrian: status på tilbud lagres i localStorage under 'tilbudStatus',
-// f.eks. { "tilbud-1": "Bekreftet" }. Hvis ingenting er lagret, brukes testdata.js.
+import {
+  AVTALE_LANDET,
+  NY_HENVENDELSE,
+  TILBUD_SENDT,
+  hentLagredeTilbudsstatuser,
+  normaliserTilbudsstatus,
+  tilbudsstatusMerke,
+} from "../data/statuser.js";
 
-// Farger fra Figma
+// Huben for kontoret (oppgave 4) – Mohammed
 const BLA = "#2563eb";
 const ROD = "#dc2626";
 const GRONN = "#16a34a";
-
-// Tekst og farge for hver status
-const STATUSER = {
-  Ny: { tekst: "Ny henvendelse", farge: ROD, bakgrunn: "#fef2f2" },
-  "Ikke sendt": { tekst: "Ikke sendt", farge: "#6b7280", bakgrunn: "#f3f4f6" },
-  Sendt: { tekst: "Tilbud sendt", farge: BLA, bakgrunn: "#eff6ff" },
-  Bekreftet: { tekst: "Avtale landet", farge: "#15803d", bakgrunn: "#f0fdf4" },
-  Spørsmål: {
-    tekst: "Spørsmål fra kunde",
-    farge: "#7c3aed",
-    bakgrunn: "#f5f3ff",
-  },
-  "Ikke aktuell": {
-    tekst: "Ikke aktuell",
-    farge: "#6b7280",
-    bakgrunn: "#f3f4f6",
-  },
-};
-
-// Henter statusene som appen har lagret
-function hentLagretStatus() {
-  const lagret = localStorage.getItem("tilbudStatus");
-  return lagret ? JSON.parse(lagret) : {};
-}
 
 // Regner ut hvor mange timer en henvendelse har ventet, f.eks. "Venter 3 t"
 function ventetid(klokkeslett) {
@@ -62,7 +43,7 @@ function ansattnavn(id) {
 }
 
 export default function Hub() {
-  const lagretStatus = hentLagretStatus();
+  const lagretStatus = hentLagredeTilbudsstatuser();
 
   // Nye henvendelser som ikke har fått tilbud ennå. De haster, så de kommer først.
   const oppdragMedTilbud = tilbud.map((t) => t.oppdragId);
@@ -78,7 +59,7 @@ export default function Hub() {
       jobb: h.onsketJobb.charAt(0).toUpperCase() + h.onsketJobb.slice(1),
       ansatt: ansattnavn(h.ansattId),
       pris: null,
-      status: "Ny",
+      status: NY_HENVENDELSE,
       ventetid: ventetid(h.opprettet),
     }));
 
@@ -89,10 +70,7 @@ export default function Hub() {
     jobb: t.arbeid,
     ansatt: ansattnavn(t.ansattId),
     pris: t.pris,
-    status:
-      (lagretStatus[t.id] || t.status) === "Ny"
-        ? "Ikke sendt"
-        : lagretStatus[t.id] || t.status,
+    status: normaliserTilbudsstatus(lagretStatus[t.id] ?? t.status),
   }));
 
   // Tallkortene telles fra samme liste som tabellen, så de alltid stemmer
@@ -100,9 +78,9 @@ export default function Hub() {
   const tell = (status) => rader.filter((r) => r.status === status).length;
 
   const tallkort = [
-    { tittel: "Nye henvendelser", antall: tell("Ny"), farge: ROD },
-    { tittel: "Tilbud sendt", antall: tell("Sendt"), farge: BLA },
-    { tittel: "Avtaler landet", antall: tell("Bekreftet"), farge: GRONN },
+    { tittel: "Nye henvendelser", antall: tell(NY_HENVENDELSE), farge: ROD },
+    { tittel: TILBUD_SENDT, antall: tell(TILBUD_SENDT), farge: BLA },
+    { tittel: "Avtaler landet", antall: tell(AVTALE_LANDET), farge: GRONN },
   ];
 
   const idag = new Date().toLocaleDateString("nb-NO", {
@@ -157,7 +135,7 @@ export default function Hub() {
             </thead>
             <tbody>
               {rader.map((r) => {
-                const s = STATUSER[r.status] || STATUSER["Ikke aktuell"];
+                const s = tilbudsstatusMerke(r.status);
                 return (
                   <tr key={r.id}>
                     <td style={{ ...styles.td, fontWeight: 600 }}>{r.kunde}</td>
@@ -174,8 +152,9 @@ export default function Hub() {
                           background: s.bakgrunn,
                         }}
                       >
-                        {r.ventetid || s.tekst}
+                        {s.tekst}
                       </span>
+                      {r.ventetid && <small style={styles.ventetid}>{r.ventetid}</small>}
                     </td>
                   </tr>
                 );
@@ -263,6 +242,7 @@ const styles = {
     borderBottom: "1px solid #e5e7eb",
   },
   td: { padding: "16px 22px", borderBottom: "1px solid #f0f1f3", fontSize: 14 },
+  ventetid: { display: "block", marginTop: 6, color: "#4b5563" },
   merke: {
     padding: "4px 10px",
     borderRadius: 999,
