@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
+import BookNesteSteg from '../components/BookNesteSteg.jsx' // Oppgave 5 (Mohammed): bookingvalget ligger i egen fil, her vises bare knappen
 import { useAnsatt } from '../context/AnsattContext.jsx'
 import { henvendelser, kunder, oppdrag } from '../data/testdata.js'
 
@@ -188,7 +189,8 @@ function BefaringInnhold({ henvendelse, kunde, jobb }) {
           henvendelse i denne nettleseren. Det deles ikke med andre enheter.
         </p>
       </section>
-
+      {/* Oppgave 5: håndverkeren booker neste steg mens han er hos kunden, så henvendelsen ikke blir kald */}
+      <BookNesteSteg kundeId={kunde.id} oppdragId={jobb?.id} henvendelseId={henvendelse.id} ansattId={henvendelse.ansattId} />
       {feil && <p role="alert" style={stil.feil}>{feil}</p>}
       {leserBilde ? <button type="button" disabled style={stil.hovedknapp}>Leser bilde …</button> : (
         <Link to="/tilbud" state={{ befaring: tilbudData }} style={stil.hovedknapp}>Lag tilbud →</Link>
