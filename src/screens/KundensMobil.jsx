@@ -25,8 +25,9 @@ function klokkeslettNa() {
 export default function KundensMobil() {
   const navigate = useNavigate()
   const { state } = useLocation()
-  const tilbudId = state?.tilbudId ?? 'tilbud-1'
-  const valgt = tilbud.find((t) => t.id === tilbudId)
+  // Tilbudet følger med fra Kontroller tilbud. Faller tilbake på testdata via id.
+  const valgt = state?.tilbud ?? tilbud.find((t) => t.id === state?.tilbudId)
+  const tilbudId = valgt?.id
 
   const [svar, setSvar] = useState(null)
   const [steg, setSteg] = useState(0)
@@ -50,7 +51,7 @@ export default function KundensMobil() {
   if (!valgt) {
     return (
       <Mobilramme tittel="OneDev" tilbake>
-        <p>Fant ikke tilbudet ({tilbudId}).</p>
+        <p>Fant ikke tilbudet. Gå tilbake og start fra Befaring.</p>
       </Mobilramme>
     )
   }
