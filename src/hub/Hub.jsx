@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LoggUtKnapp from "../components/LoggUtKnapp.jsx";
 import {
   ansatte,
   kunder,
@@ -108,9 +109,12 @@ export default function Hub() {
               {idag.charAt(0).toUpperCase() + idag.slice(1)}
             </p>
           </div>
-          <Link to="/" style={styles.knapp}>
-            Tilbake til appen
-          </Link>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <LoggUtKnapp />
+            <Link to="/" style={styles.knapp}>
+              Tilbake til appen
+            </Link>
+          </div>
         </div>
 
         <div style={styles.kortrad}>
