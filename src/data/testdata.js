@@ -101,6 +101,11 @@ export const kunder = [
         posisjon: { lat: 59.9269, lng: 10.7376 } // (Posisjonen varierer, avhengig av hvor kunden befinner seg på GPS-en)
     }
 ];
+// Relative tidspunkt gjør at testdataene fungerer på demodagen.
+const demoNaa = Date.now()
+
+const timerSiden = (timer) =>
+    new Date(demoNaa - timer * 60 * 60 * 1000).toISOString()
 
 export const henvendelser = [
     {
@@ -111,7 +116,7 @@ export const henvendelser = [
         kortBeskrivelse: 'maling',
         onsketJobb: 'maling av stue',
         befaringTidspunkt: '11.12.2026 09:00',
-        opprettet: '08:15'
+        opprettet: timerSiden(2)
     },
     {
         id: 'h2',
@@ -121,7 +126,7 @@ export const henvendelser = [
         kortBeskrivelse: 'gulvlegging',
         onsketJobb: 'legging av eikeparkett i gang og kjøkken',
         befaringTidspunkt: '11.12.2026 14:30',
-        opprettet: '08:30'
+        opprettet: timerSiden(30)
     },
     {
         id: 'h3',
@@ -131,7 +136,7 @@ export const henvendelser = [
         kortBeskrivelse: 'elbillader',
         onsketJobb: 'montering av elbillader i garasje',
         befaringTidspunkt: 'i dag 12:00',
-        opprettet: '08:40'
+        opprettet: timerSiden(48)
     },
     {
         id: 'h4',
@@ -141,7 +146,7 @@ export const henvendelser = [
         kortBeskrivelse: 'sparkling og maling',
         onsketJobb: 'helsparkling og maling av soverom',
         befaringTidspunkt: '02.12.2026 11:00',
-        opprettet: 'I går'
+        opprettet: timerSiden(72)
     },
 ];
 
