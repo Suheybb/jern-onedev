@@ -1,6 +1,6 @@
 // Felles testdata for appen og huben
 
-// Ansatte med id, navn, rolle, bedrift, telefon, tider på når GPS-sporingen er aktiv, nåværende posisjon (lat/lng), ansattes samtykke til posisjonssporing (true/false)
+// Ansatte med id, navn, rolle, bedrift, telefon, tider på når GPS-sporingen er aktiv, nåværende posisjon (lat/lng) og ansattes samtykke til posisjonssporing (true/false)
 export const ansatte = [
     {
         id: 'ansatt-1',
