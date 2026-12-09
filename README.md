@@ -22,13 +22,28 @@ npm run dev
 | `/befaring` | Befaring | `src/screens/Befaring.jsx` | Abdikarim |
 | `/tilbud` | Kontroller tilbud | `src/screens/KontrollerTilbud.jsx` | Adrian |
 | `/kunde` | Kundens mobil | `src/screens/KundensMobil.jsx` | Adrian |
-| `/bekreftet` | Avtale bekreftet | `src/screens/AvtaleBekreftet.jsx` | Adrian |
+| `/bekreftet` | Avtale bekreftet | `src/screens/AvtaleBekreftet.jsx` | George |
 | `/hub` | Huben – kontoret | `src/hub/Hub.jsx` | Mohammed |
 
 - Testdata: `src/data/testdata.js` (Oskar)
 - Kart: `src/components/Kart.jsx` (Oskar)
 - Felles mobilramme: `src/components/Mobilramme.jsx`
 - Dokumentasjon: `docs/`
+
+## Tilbudsstatuser
+
+Appen og huben bruker navn fra `src/data/statuser.js`.
+
+| Status | Betyr |
+|---|---|
+| Ny henvendelse | Kunden har sendt inn en henvendelse. |
+| Befaring booket | Tidspunktet for befaring er avtalt. |
+| Tilbud sendt | Tilbudet er sendt til kunden, som kan svare. |
+| Avtale landet | Kunden har godtatt tilbudet. |
+| Avslått | Kunden har avslått tilbudet. |
+| Endring ønsket | Kunden ber om en endring i tilbudet. |
+
+Hvert tilbud har sin egen lagrede status. Eldre verdier fra sprint 1 vises med tilsvarende nytt navn. Tilbud som ennå ikke er sendt, beholder merket «Ikke sendt». Ugyldige eller ukjente verdier vises som et grått merke med «Ukjent status».
 
 ## Regler
 

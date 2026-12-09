@@ -56,6 +56,8 @@ Det gir tre brukergrupper: håndverkeren (steg 1–4 og 6), kunden (steg 5) og k
 - Kundens mobil er kundens visning.
 - Admin og innstillinger er ikke bygget i sprint 1 (menypunktet «Innstillinger» i huben er en lenke uten innhold).
 
+**Sprint 2 (oppgave 3):** prototypen har innlogging der man velger en testbruker (`/innlogging`). Håndverkeren ser bare sin egen dag og kommer ikke inn i huben, heller ikke ved å skrive `/hub` i adressefeltet. Lederen lander i huben og kan se dagen til hver ansatt i appen. Kundens mobil krever ingen innlogging. Tilgangen ligger i feltet `tilgang` (`src/data/brukere.js`) og i `AnsattContext`. Innloggingen har ingen passord. Det gjelder bare prototypen, og den ekte løsningen bruker innloggingen på OneDevOS.
+
 ## 3. Hvordan holdes bedriftenes data adskilt?
 
 Plattformen er tenkt som en tjeneste flere bedrifter bruker samtidig (flere kunder av OneDev). Dataene holdes adskilt slik:

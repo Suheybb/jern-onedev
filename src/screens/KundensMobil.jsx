@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
+import { AVTALE_LANDET, hentLagredeTilbudsstatuser } from '../data/statuser.js'
 import { tilbud, ansatte } from '../data/testdata.js'
 
 // Skjerm: «Kundens mobil» i Figma
@@ -11,12 +12,7 @@ import { tilbud, ansatte } from '../data/testdata.js'
 
 // Lagrer status i localStorage under 'tilbudStatus' (avtalt med huben).
 function lagreStatus(id, status) {
-  let alle = {}
-  try {
-    alle = JSON.parse(localStorage.getItem('tilbudStatus')) ?? {}
-  } catch {
-    alle = {}
-  }
+  const alle = hentLagredeTilbudsstatuser()
   alle[id] = status
   localStorage.setItem('tilbudStatus', JSON.stringify(alle))
 }
@@ -61,7 +57,7 @@ export default function KundensMobil() {
 
   function godta() {
     if (svar) return // hindrer dobbeltrykk
-    lagreStatus(valgt.id, 'Bekreftet')
+    lagreStatus(valgt.id, AVTALE_LANDET)
     setSvar('godta')
     setSteg(1)
   }
