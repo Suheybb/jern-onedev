@@ -18,6 +18,8 @@ import {
 } from "../data/statuser.js";
 
 import HubKart from './HubKart.jsx';
+import { nesteStegForRad } from '../components/BookNesteSteg.jsx' // Oppgave 5 (Mohammed): neste steg i tabellen
+
 
 // Huben for kontoret (oppgave 4) – Mohammed
 const BLA = "#2563eb";
@@ -137,6 +139,7 @@ export default function Hub() {
                 <th style={styles.th}>Ansatt</th>
                 <th style={styles.th}>Pris</th>
                 <th style={styles.th}>Status</th>
+                                <th style={styles.th}>Neste steg</th>
               </tr>
             </thead>
             <tbody>
@@ -162,6 +165,7 @@ export default function Hub() {
                       </span>
                       {r.ventetid && <small style={styles.ventetid}>{r.ventetid}</small>}
                     </td>
+                                        <td style={styles.td}>{nesteStegForRad(r.id)}</td>
                   </tr>
                 );
               })}
