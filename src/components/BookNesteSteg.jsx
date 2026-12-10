@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { kunder } from '../data/testdata.js'
+import { kunder, henvendelser, tilbud } from '../data/testdata.js'
 
 // Oppgave 5: Book neste steg – Mohammed
 // Når håndverkeren er på befaring, kan han booke neste avtale med kunden
@@ -234,6 +234,32 @@ function AvtaleKort({ avtale, medDato }) {
 }
 
 // Utseendet. Fargene er de samme som resten av befaringsskjermen.
+// Visning i huben
+
+// Finner neste bookede avtale for én rad i huben.
+// En rad i huben er enten en henvendelse (id 'h1') eller et tilbud (id 'tilbud-1').
+export function nesteStegForRad(radId) {
+  const idag = dagensDato()
+  const henvendelse = henvendelser.find((h) => h.id === radId)
+  const etTilbud = tilbud.find((t) => t.id === radId)
+
+  // Tar bare med avtaler som hører til denne raden og som ikke er passert
+  const avtaler = hentAvtaler().filter((a) => {
+    if (a.dato < idag) return false
+    if (henvendelse && a.henvendelseId === henvendelse.id) return true
+    if (etTilbud && a.oppdragId === etTilbud.oppdragId) return true
+    return false
+  })
+
+  // Ingen avtale booket ennå
+  if (avtaler.length === 0) return '–'
+
+  // Sorterer så den nærmeste avtalen kommer først
+  avtaler.sort((a, b) => (a.dato + a.tid).localeCompare(b.dato + b.tid))
+  const neste = avtaler[0]
+  return neste.type + ' · ' + visDato(neste.dato) + ' kl. ' + neste.tid
+}   
+
 const stil = {
   kort: { padding: 16, marginBottom: 14, border: '1px solid #E5E7EB', borderRadius: 14, background: '#F9FAFB' },
   etikett: { display: 'block', margin: '10px 0 4px', fontSize: 14, fontWeight: 600 },
