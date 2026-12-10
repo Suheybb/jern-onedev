@@ -1,11 +1,12 @@
 import Kart from '../components/Kart.jsx';
 import { ansatte, oppdrag } from '../data/testdata.js';
-import { hentSamtykke } from '../data/samtykke.js';
+import { erGpsAktiv, hentSamtykke } from '../data/samtykke.js';
 
 export default function HubKart({ hoyde = '280px' }) {
-  // Del opp ansatte basert på GDPR-samtykke (samtykkePosisjon)
-  const sporedeAnsatte = ansatte.filter((a) => hentSamtykke(a));
-  const ikkeSporedeAnsatte = ansatte.filter((a) => !hentSamtykke(a));
+  // Vises på kartet: ansatte som deler posisjon og har GPS på (bare i arbeidstiden)
+  const visesPaKartet = (a) => hentSamtykke(a) && erGpsAktiv(a);
+  const sporedeAnsatte = ansatte.filter(visesPaKartet);
+  const ikkeSporedeAnsatte = ansatte.filter((a) => !visesPaKartet(a));
 
   // Bygg markører for ansatte som deler posisjon
   const ansattMarkorer = sporedeAnsatte
@@ -45,7 +46,7 @@ export default function HubKart({ hoyde = '280px' }) {
         hoyde={hoyde}
       />
 
-      {/* Liste over ansatte med sporing, delt inn i "Sporet" og "Ikke sporet" */}
+      {/* Liste over ansatte, delt inn i "Deler posisjon" og "Vises ikke på kartet" */}
       <div
         style={{
           marginTop: '14px',
@@ -72,7 +73,7 @@ export default function HubKart({ hoyde = '280px' }) {
               letterSpacing: '0.03em'
             }}
           >
-            Liste over sporing av ansatte
+            Ansattes posisjon
           </span>
           <span
             style={{
@@ -88,7 +89,7 @@ export default function HubKart({ hoyde = '280px' }) {
           </span>
         </div>
 
-        {/* Seksjon 1: Sporet */}
+        {/* Seksjon 1: Deler posisjon */}
         <div style={{ marginBottom: '12px' }}>
           <div
             style={{
@@ -98,7 +99,7 @@ export default function HubKart({ hoyde = '280px' }) {
               marginBottom: '6px'
             }}
           >
-            Sporet ({sporedeAnsatte.length})
+            Deler posisjon ({sporedeAnsatte.length})
           </div>
 
           {sporedeAnsatte.length > 0 ? (
@@ -154,12 +155,12 @@ export default function HubKart({ hoyde = '280px' }) {
             </ul>
           ) : (
             <p style={{ margin: 0, fontSize: '12px', color: '#6B7280' }}>
-              Ingen ansatte med aktiv sporing.
+              Ingen ansatte vises på kartet nå.
             </p>
           )}
         </div>
 
-        {/* Seksjon 2: Ikke sporet */}
+        {/* Seksjon 2: Vises ikke på kartet */}
         <div>
           <div
             style={{
@@ -169,7 +170,7 @@ export default function HubKart({ hoyde = '280px' }) {
               marginBottom: '6px'
             }}
           >
-            Ikke sporet ({ikkeSporedeAnsatte.length})
+            Vises ikke på kartet ({ikkeSporedeAnsatte.length})
           </div>
 
           {ikkeSporedeAnsatte.length > 0 ? (
@@ -218,14 +219,14 @@ export default function HubKart({ hoyde = '280px' }) {
                       textAlign: 'right'
                     }}
                   >
-                    Deler ikke posisjon
+                    {hentSamtykke(ansatt) ? 'GPS av utenfor arbeidstid' : 'Deler ikke posisjon'}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
             <p style={{ margin: 0, fontSize: '12px', color: '#6B7280' }}>
-              Alle ansatte har gitt samtykke.
+              Alle ansatte vises på kartet.
             </p>
           )}
         </div>
