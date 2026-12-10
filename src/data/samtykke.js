@@ -29,3 +29,15 @@ export function settSamtykke(ansattId, deler) {
   }
   window.dispatchEvent(new Event(SAMTYKKE_HENDELSE))
 }
+
+// GPS er bare på i arbeidstiden (gpsAktivFra–gpsAktivTil, f.eks. 8:00–16:00).
+function minutter(klokke) {
+  const [t, m] = String(klokke).split(':').map(Number)
+  return t * 60 + (m || 0)
+}
+
+export function erGpsAktiv(ansatt, naa = new Date()) {
+  if (!ansatt?.gpsAktivFra || !ansatt?.gpsAktivTil) return false
+  const n = naa.getHours() * 60 + naa.getMinutes()
+  return n >= minutter(ansatt.gpsAktivFra) && n < minutter(ansatt.gpsAktivTil)
+}
