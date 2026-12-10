@@ -105,7 +105,7 @@ export default function KontrollerTilbud() {
   const oppstartTekst = redigerbart ? oppstart.trim() : grunnlag.oppstart
 
   const automatiskSms = redigerbart
-    ? `Hei ${kunde?.fornavn ?? ''}! Tilbud fra ${ansatt?.fornavn ?? 'håndverkeren'} (OneDev): ${arbeid}, ${prisTekst || '[pris]'}, oppstart ${oppstartTekst || '[oppstart]'}. Svar OK for å bekrefte.`
+    ? `Hei ${kunde?.fornavn ?? ''}! Tilbud fra ${ansatt?.fornavn ?? 'håndverkeren'} (OneDev): ${arbeid}, ${prisTekst || '[pris]'}, oppstart ${oppstartTekst || '[oppstart]'}. Svar OK for å godta, eller avslå eller be om endring.`
     : grunnlag.smsTekst
   const smsTekst = smsOverstyrt ?? automatiskSms
 

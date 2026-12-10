@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   MapContainer,
   TileLayer,
@@ -190,6 +190,9 @@ export default function Kart({
   visRute = true,
   hoyde = '240px'
 }) {
+  // Reservekart: blokkerer OpenStreetMap kartbitene (f.eks. 403 i Codespaces), byttes det til CARTO.
+  const [brukReservekart, setBrukReservekart] = useState(false);
+
   // Koble hvert oppdrag med kunde, posisjon og status (fra oppdrag eller tilhørende tilbud)
   const oppdragMedPosisjon = oppdragListe
     .map((oppdrag, index) => {
@@ -258,10 +261,20 @@ export default function Kart({
         scrollWheelZoom={false}
         style={{ width: '100%', height: '100%' }}
       >
-        <TileLayer
-          attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+        {brukReservekart ? (
+          <TileLayer
+            key="carto"
+            attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          />
+        ) : (
+          <TileLayer
+            key="osm"
+            attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            eventHandlers={{ tileerror: () => setBrukReservekart(true) }}
+          />
+        )}
 
         <TilpassKartUtsnitt punkter={allePunkter} />
 

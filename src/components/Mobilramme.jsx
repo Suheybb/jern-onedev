@@ -5,12 +5,19 @@ import { Link, useNavigate } from 'react-router-dom'
 export default function Mobilramme({ tittel, tilbake = false, knapp, children }) {
   const navigate = useNavigate()
 
+  // Gå ett steg tilbake i appen. Er dette første side i appen (f.eks. åpnet fra en
+  // lenke), går vi til Dagens oversikt i stedet for ut av appen.
+  function tilbakeKlikk() {
+    if (window.history.state?.idx > 0) navigate(-1)
+    else navigate('/', { replace: true })
+  }
+
   return (
     <div style={styles.side}>
       <div style={styles.telefon}>
         <header style={styles.topp}>
           {tilbake && (
-            <button style={styles.tilbake} onClick={() => navigate(-1)} aria-label="Tilbake">
+            <button style={styles.tilbake} onClick={tilbakeKlikk} aria-label="Tilbake">
               ←
             </button>
           )}

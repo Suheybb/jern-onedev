@@ -316,7 +316,7 @@ export const tilbud = [
         prisTekst: '18 500 kr',
         oppstart: 'Uke 50',
         smsTekst:
-            'Hei Andreas! Tilbud fra Ola (OneDev): Maling av stue, 2 strøk, 18 500 kr, oppstart uke 50. Svar OK for å bekrefte.',
+            'Hei Andreas! Tilbud fra Ola (OneDev): Maling av stue, 2 strøk, 18 500 kr, oppstart uke 50. Svar OK for å godta, eller avslå eller be om endring.',
         sendtTidspunkt: '10:40',
         status: 'Ny',
         kundeSvar: 'OK',
@@ -332,7 +332,7 @@ export const tilbud = [
         prisTekst: '15 000 kr',
         oppstart: '04.12.2026',
         smsTekst:
-            'Hei Maja! Tilbud fra Ola (OneDev): Maling av entré og trappeoppgang, 15 000 kr, oppstart 04.12.2026. Svar OK for å bekrefte.',
+            'Hei Maja! Tilbud fra Ola (OneDev): Maling av entré og trappeoppgang, 15 000 kr, oppstart 04.12.2026. Svar OK for å godta, eller avslå eller be om endring.',
         sendtTidspunkt: 'I går 15:12',
         status: 'Ny',
         kundeSvar: 'OK',
@@ -348,7 +348,7 @@ export const tilbud = [
         prisTekst: '28 000 kr',
         oppstart: 'I morgen 09:00',
         smsTekst:
-            'Hei Lukas! Tilbud fra Ola (OneDev): Helsparkling og maling av soverom, 28 000 kr, oppstart i morgen 09:00. Svar OK for å bekrefte.',
+            'Hei Lukas! Tilbud fra Ola (OneDev): Helsparkling og maling av soverom, 28 000 kr, oppstart i morgen 09:00. Svar OK for å godta, eller avslå eller be om endring.',
         sendtTidspunkt: 'I går 12:05',
         status: 'Ny',
         kundeSvar: 'OK',
@@ -364,7 +364,7 @@ export const tilbud = [
         prisTekst: '13 500 kr',
         oppstart: 'Torsdag 08:00',
         smsTekst:
-            'Hei Andreas! Tilbud fra Henrik (OneDev): Montering av 6 LED-spotter og 2 dimmere, 13 500 kr, oppstart torsdag 08:00. Svar OK for å bekrefte.',
+            'Hei Andreas! Tilbud fra Henrik (OneDev): Montering av 6 LED-spotter og 2 dimmere, 13 500 kr, oppstart torsdag 08:00. Svar OK for å godta, eller avslå eller be om endring.',
         sendtTidspunkt: '08:10',
         status: 'Ny',
         kundeSvar: null,
