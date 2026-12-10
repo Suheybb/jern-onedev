@@ -1,10 +1,11 @@
 import Kart from '../components/Kart.jsx';
 import { ansatte, oppdrag } from '../data/testdata.js';
+import { hentSamtykke } from '../data/samtykke.js';
 
 export default function HubKart({ hoyde = '280px' }) {
   // Del opp ansatte basert på GDPR-samtykke (samtykkePosisjon)
-  const sporedeAnsatte = ansatte.filter((a) => a.samtykkePosisjon === true);
-  const ikkeSporedeAnsatte = ansatte.filter((a) => a.samtykkePosisjon !== true);
+  const sporedeAnsatte = ansatte.filter((a) => hentSamtykke(a));
+  const ikkeSporedeAnsatte = ansatte.filter((a) => !hentSamtykke(a));
 
   // Bygg markører for ansatte som deler posisjon
   const ansattMarkorer = sporedeAnsatte
