@@ -146,7 +146,7 @@ export default function HubKart({ hoyde = '280px' }) {
                       textAlign: 'right'
                     }}
                   >
-                    Sporing aktivert
+                    Deler posisjon
                   </span>
                 </li>
               ))}
@@ -217,7 +217,7 @@ export default function HubKart({ hoyde = '280px' }) {
                       textAlign: 'right'
                     }}
                   >
-                    Sporing avvist
+                    Deler ikke posisjon
                   </span>
                 </li>
               ))}
