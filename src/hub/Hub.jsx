@@ -1,3 +1,4 @@
+import OppfolgingVarsel from './OppfolgingVarsel.jsx';
 import { Link } from "react-router-dom";
 import LoggUtKnapp from "../components/LoggUtKnapp.jsx";
 import {
@@ -25,14 +26,18 @@ const ROD = "#dc2626";
 const GRONN = "#16a34a";
 
 // Regner ut hvor mange timer en henvendelse har ventet, f.eks. "Venter 3 t"
-function ventetid(klokkeslett) {
-  if (!klokkeslett || !klokkeslett.includes(":")) return "Venter";
-  const [timer, minutter] = klokkeslett.split(":");
-  const opprettet = new Date();
-  opprettet.setHours(timer, minutter, 0);
-  let antallTimer = Math.floor((new Date() - opprettet) / 3600000);
-  if (antallTimer < 0) antallTimer += 24;
-  return antallTimer < 1 ? "Venter < 1 t" : `Venter ${antallTimer} t`;
+function ventetid(opprettet) {
+  const tidspunkt =
+    typeof opprettet === 'string' ? Date.parse(opprettet) : NaN;
+
+  if (!Number.isFinite(tidspunkt)) return "Venter";
+
+  const timer = Math.max(
+    0,
+    Math.floor((Date.now() - tidspunkt) / 3600000)
+  );
+
+  return timer < 1 ? "Venter < 1 t" : `Venter ${timer} t`;
 }
 
 function kundenavn(id) {
@@ -127,7 +132,11 @@ export default function Hub() {
             </div>
           ))}
         </div>
+<OppfolgingVarsel />
 
+<div style={styles.tabellboks}>
+
+</div>
         <div style={styles.tabellboks}>
           <table style={styles.tabell}>
             <thead>
