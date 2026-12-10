@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
-import { AVTALE_LANDET, hentLagredeTilbudsstatuser } from '../data/statuser.js'
+import { AVTALE_LANDET, AVSLATT, ENDRING_ONSKET, hentLagredeTilbudsstatuser } from '../data/statuser.js'
 import { tilbud, ansatte } from '../data/testdata.js'
 
 // Skjerm: «Kundens mobil» i Figma
@@ -15,6 +15,17 @@ function lagreStatus(id, status) {
   const alle = hentLagredeTilbudsstatuser()
   alle[id] = status
   localStorage.setItem('tilbudStatus', JSON.stringify(alle))
+}
+// Kundens kommentar lagres separat, så 'tilbudStatus' fortsatt er { id: status } for huben.
+function lagreKommentar(id, tekst) {
+  let alle = {}
+  try {
+    alle = JSON.parse(localStorage.getItem('tilbudKommentar')) ?? {}
+  } catch {
+    alle = {}
+  }
+  alle[id] = tekst
+  localStorage.setItem('tilbudKommentar', JSON.stringify(alle))
 }
 
 function klokkeslettNa() {
@@ -65,12 +76,15 @@ export default function KundensMobil() {
 
   function avsla() {
     if (svar) return
+    lagreStatus(valgt.id, AVSLATT)
     setSvar('avsla')
     setSteg(1)
   }
 
   function sendEndring() {
     if (svar || kommentar.trim() === '') return
+    lagreStatus(valgt.id, ENDRING_ONSKET)
+    lagreKommentar(valgt.id, kommentar.trim())
     setSvar('endring')
     setSteg(1)
   }
