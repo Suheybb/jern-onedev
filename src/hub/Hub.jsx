@@ -17,6 +17,8 @@ import {
   tilbudsstatusMerke,
 } from "../data/statuser.js";
 
+import HubKart from './HubKart.jsx';
+
 // Huben for kontoret (oppgave 4) – Mohammed
 const BLA = "#2563eb";
 const ROD = "#dc2626";
@@ -171,10 +173,18 @@ export default function Hub() {
           Ansattes posisjon vises bare som status (på jobb / hos kunde), ikke
           som rute. GPS er av etter kl. 16:00.
         </p>
+        <div style={{ marginTop: '14px', marginBottom: '18px' }}>
+          <HubKart hoyde="380px" />
+        </div>
       </main>
     </div>
+
+      
+    
   );
 }
+
+
 
 const styles = {
   side: {
