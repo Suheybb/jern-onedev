@@ -26,7 +26,7 @@ export const ansatte = [
         gpsAktivFra: '8:00',
         gpsAktivTil: '16:00',
         posisjon: { lat: 59.9225, lng: 10.7594 }, // Grünerløkka
-        samtykkePosisjon: false                   // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
+        samtykkePosisjon: false                 // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
     },
     {
         id: 'ansatt-3',
