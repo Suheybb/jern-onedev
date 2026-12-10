@@ -1,8 +1,6 @@
-// Felles testdata for appen og huben.
-// Ansvarlig: Oskar
-// TODO: fyll inn kunder, oppdrag, henvendelser, tilbud og ansatte.
-// Bruk bare oppdiktede navn og telefonnumre. Ingen ekte personopplysninger.
+// Felles testdata for appen og huben
 
+// Ansatte med id, navn, rolle, bedrift, telefon, tider på når GPS-sporingen er aktiv, nåværende posisjon (lat/lng) og ansattes samtykke til posisjonssporing (true/false)
 export const ansatte = [
     {
         id: 'ansatt-1',
@@ -14,8 +12,8 @@ export const ansatte = [
         telefon: '400 00 001',
         gpsAktivFra: '8:00',
         gpsAktivTil: '16:00',
-        posisjon: { lat: 59.9142, lng: 10.7522 } // Oslo sentrum
-                                                // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
+        posisjon: { lat: 59.9142, lng: 10.7522 }, // Oslo sentrum
+        samtykkePosisjon: true                    // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
     },
     {
         id: 'ansatt-2',
@@ -27,8 +25,8 @@ export const ansatte = [
         telefon: '400 00 002',
         gpsAktivFra: '8:00',
         gpsAktivTil: '16:00',
-        posisjon: { lat: 59.9225, lng: 10.7594 } // Grünerløkka
-                                                // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
+        posisjon: { lat: 59.9225, lng: 10.7594 }, // Grünerløkka
+        samtykkePosisjon: false                 // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
     },
     {
         id: 'ansatt-3',
@@ -39,11 +37,12 @@ export const ansatte = [
         telefon: '400 00 003',
         gpsAktivFra: '7:00',
         gpsAktivTil: '15:00',
-        posisjon: { lat: 59.9288, lng: 10.7145 } // Majorstuen 
-                                                // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
+        posisjon: { lat: 59.9288, lng: 10.7145 }, // Majorstuen 
+        samtykkePosisjon: true                    // (Posisjonen varierer, avhengig av hvor den ansatte befinner seg på GPS-en)
     }
 ];
 
+// Kunder med id, navn, adresse, telefon og nåværende posisjon (lat/lng)
 export const kunder = [
     {
         id: 'kunde-1',
@@ -102,6 +101,7 @@ export const kunder = [
     }
 ];
 
+// Henvendelser med eget id samt kundeId og ansattId, status (Ny/Behandlet), kort beskrivelse, mer detaljert beskrivelse under onsketJobb, befaringens tidspunkt og tidspunkt på når henvendelsen ble opprettet
 export const henvendelser = [
     {
         id: 'h1',
@@ -145,6 +145,7 @@ export const henvendelser = [
     },
 ];
 
+// Oppdrag med eget id samt kundeId og ansattId, henvendelseId (hvis oppdraget er opprettet fra en henvendelse), type (Befaring/Jobb), tittel, adresse, dato, tidspunkt, klokkeslett for når ansatt har sjekket inn på oppdraget), status (Planlagt/Pågår/Fullført), den ansattes notat fra befaringen og en plass for bilder
 export const oppdrag = [
     {
         id: 'oppdrag-1',
@@ -298,6 +299,7 @@ export const oppdrag = [
   }
 ];
 
+// Tilbud med eget id samt oppdragId, kundeId og ansattId, beskrivelse av arbeid, pris i verdi og i tekst, oppstart, smsTekst, tidspunkt på når, status (Ny/Sendt), svar fra kunden (OK/Avbryt) og melding som sendes til kunden når avtalen er bekreftet
 export const tilbud = [
     {
         id: 'tilbud-1',
