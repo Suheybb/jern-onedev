@@ -6,7 +6,10 @@ import { useAnsatt } from '../context/AnsattContext.jsx'
 
 const ETT_DOGN_MS = 24 * 60 * 60 * 1000
 
-function trengerOppfolging(henvendelse, naa) {
+// En henvendelse er fulgt opp når noen har bekreftet oppmøte på befaringen.
+function trengerOppfolging(henvendelse, naa, bekreftede = {}) {
+  if (bekreftede[henvendelse.id] === true) return false
+
   const status =
     henvendelse.status === 'Ny'
       ? NY_HENVENDELSE
@@ -27,7 +30,7 @@ function trengerOppfolging(henvendelse, naa) {
 export default function OppfolgingVarsel({
   henvendelserListe = henvendelser
 }) {
-  const { erLeder, byttAnsatt } = useAnsatt()
+  const { erLeder, byttAnsatt, bekreftedeHenvendelser } = useAnsatt()
   const [naa, settNaa] = useState(() => Date.now())
 
   useEffect(() => {
@@ -46,7 +49,7 @@ export default function OppfolgingVarsel({
   if (!erLeder) return null
 
   const ventende = henvendelserListe
-    .filter((h) => trengerOppfolging(h, naa))
+    .filter((h) => trengerOppfolging(h, naa, bekreftedeHenvendelser))
     .sort((a, b) => Date.parse(a.opprettet) - Date.parse(b.opprettet))
 
   return (
