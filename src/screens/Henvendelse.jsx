@@ -1,3 +1,5 @@
+import { useSearchParams } from 'react-router-dom'
+import { NY_HENVENDELSE } from '../data/statuser.js'
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import { useAnsatt } from '../context/AnsattContext.jsx'
@@ -8,13 +10,30 @@ export default function Henvendelse() {
   const {
     innloggetAnsatt,
     bekreftedeHenvendelser,
-    settOppmoteSvar
+    settOppmoteSvar,
+    erLeder
   } = useAnsatt()
 
-  const aktivHenvendelse =
-    henvendelser.find(
-      (h) => h.ansattId === innloggetAnsatt.id && h.status === 'Ny'
-    ) || henvendelser.find((h) => h.ansattId === innloggetAnsatt.id)
+  const [sokeparametre] = useSearchParams()
+const valgtId = sokeparametre.get('henvendelseId')
+
+// Lederen kan åpne alle. Håndverkeren ser bare sine egne.
+const tilgjengelige = henvendelser.filter(
+  (h) => erLeder || h.ansattId === innloggetAnsatt.id
+)
+
+const aktivHenvendelse = valgtId
+  ? tilgjengelige.find((h) => h.id === valgtId)
+  : (
+      tilgjengelige.find(
+        (h) =>
+          h.ansattId === innloggetAnsatt.id &&
+          (h.status === 'Ny' || h.status === NY_HENVENDELSE)
+      ) ||
+      tilgjengelige.find(
+        (h) => h.ansattId === innloggetAnsatt.id
+      )
+    )
 
   const oppmoteSvar = aktivHenvendelse
     ? bekreftedeHenvendelser[aktivHenvendelse.id]
