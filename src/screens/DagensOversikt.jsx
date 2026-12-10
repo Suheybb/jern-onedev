@@ -1,6 +1,7 @@
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import LoggUtKnapp from '../components/LoggUtKnapp.jsx'
+import { BookedeAvtaler } from '../components/BookNesteSteg.jsx' // Oppgave 5 (Mohammed): viser bookede avtaler
 import { useAnsatt } from '../context/AnsattContext.jsx'
 import { kunder, oppdrag, tilbud } from '../data/testdata.js'
 
@@ -157,6 +158,7 @@ export default function DagensOversikt() {
           </div>
         )
       })}
+            <BookedeAvtaler ansattId={innloggetAnsatt.id} />
     </Mobilramme>
   )
 }
