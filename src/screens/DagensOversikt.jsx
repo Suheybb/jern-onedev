@@ -5,6 +5,7 @@ import LoggUtKnapp from '../components/LoggUtKnapp.jsx'
 import { BookedeAvtaler } from '../components/BookNesteSteg.jsx' // Oppgave 5 (Mohammed): viser bookede avtaler
 import { useAnsatt } from '../context/AnsattContext.jsx'
 import { kunder, oppdrag, tilbud } from '../data/testdata.js'
+import { hentLagredeTilbudsstatuser, tilbudsstatusMerke } from '../data/statuser.js'
 
 // Skjerm: «Dagens oversikt» i Figma
 // Ansvarlig: Suheyb
@@ -89,7 +90,13 @@ export default function DagensOversikt() {
 
       {dagensOppdrag.map((o, i) => {
         const kunde = kunder.find((k) => k.id === o.kundeId)
-        const farge = statusFarger[o.status] || statusFarger['Planlagt']
+        // Har kunden fått eller svart på et tilbud, vises samme status som i huben.
+        const t = tilbud.find((x) => x.oppdragId === o.id)
+        const lagretStatus = t && hentLagredeTilbudsstatuser()[t.id]
+        const merke = lagretStatus ? tilbudsstatusMerke(lagretStatus) : null
+        const farge = merke
+          ? { bg: merke.bakgrunn, tekst: merke.farge }
+          : statusFarger[o.status] || statusFarger['Planlagt']
         const bekreftet = o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
 
         return (
@@ -139,7 +146,7 @@ export default function DagensOversikt() {
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  {o.status}
+                  {merke ? merke.tekst : o.status}
                 </span>
               </div>
 
