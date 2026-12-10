@@ -24,6 +24,7 @@ npm run dev
 | `/kunde` | Kundens mobil | `src/screens/KundensMobil.jsx` | Adrian |
 | `/bekreftet` | Avtale bekreftet | `src/screens/AvtaleBekreftet.jsx` | George |
 | `/hub` | Huben – kontoret | `src/hub/Hub.jsx` | Mohammed |
+| `/` | personvern | `src/screens/Personvern.jsx` | Laiba |
 
 - Testdata: `src/data/testdata.js` (Oskar)
 - Kart: `src/components/Kart.jsx` (Oskar)
