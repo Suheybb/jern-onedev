@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import LoggUtKnapp from '../components/LoggUtKnapp.jsx'
@@ -34,6 +35,9 @@ export default function DagensOversikt() {
           <p style={{ margin: 0, fontSize: '13px', color: '#6b7280' }}>
             GPS aktiv til {innloggetAnsatt.gpsAktivTil}
           </p>
+          <Link to="/personvern" style={{ fontSize: '13px', color: '#1f4e79' }}>
+            Personvern
+          </Link>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
