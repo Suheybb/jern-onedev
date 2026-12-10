@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom'
 import Mobilramme from '../components/Mobilramme.jsx'
 import Kart from '../components/Kart.jsx'
 import LoggUtKnapp from '../components/LoggUtKnapp.jsx'
 import { BookedeAvtaler } from '../components/BookNesteSteg.jsx' // Oppgave 5 (Mohammed): viser bookede avtaler
 import { useAnsatt } from '../context/AnsattContext.jsx'
 import { kunder, oppdrag, tilbud } from '../data/testdata.js'
+import { hentLagredeTilbudsstatuser, tilbudsstatusMerke } from '../data/statuser.js'
+import { erGpsAktiv, hentSamtykke } from '../data/samtykke.js'
 
 // Skjerm: «Dagens oversikt» i Figma
 // Ansvarlig: Suheyb
@@ -24,6 +27,15 @@ export default function DagensOversikt() {
     (o) => o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
   )
 
+  // Posisjonen vises bare når den ansatte deler den og GPS er på (arbeidstid).
+  const delerPosisjon = hentSamtykke(innloggetAnsatt)
+  const gpsPa = delerPosisjon && erGpsAktiv(innloggetAnsatt)
+  const gpsTekst = !delerPosisjon
+    ? 'Posisjon ikke delt'
+    : gpsPa
+      ? `GPS aktiv til ${innloggetAnsatt.gpsAktivTil}`
+      : `GPS av (aktiv ${innloggetAnsatt.gpsAktivFra}–${innloggetAnsatt.gpsAktivTil})`
+
   return (
     <Mobilramme tittel="Dagens oversikt" knapp={{ tekst: 'Åpne henvendelse', til: '/henvendelse' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
@@ -32,8 +44,11 @@ export default function DagensOversikt() {
             {erLeder ? `Dagen til ${innloggetAnsatt.fornavn}` : `God morgen, ${innloggetAnsatt.fornavn}`}
           </h2>
           <p style={{ margin: 0, fontSize: '13px', color: '#6b7280' }}>
-            GPS aktiv til {innloggetAnsatt.gpsAktivTil}
+            {gpsTekst}
           </p>
+          <Link to="/personvern" style={{ fontSize: '13px', color: '#1f4e79' }}>
+            Personvern
+          </Link>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
@@ -69,7 +84,7 @@ export default function DagensOversikt() {
         oppdragListe={dagensOppdrag}
         kunderListe={kunder}
         tilbudListe={tilbud}
-        ansattPosisjon={innloggetAnsatt.posisjon}
+        ansattPosisjon={gpsPa ? innloggetAnsatt.posisjon : null}
         aktivtOppdragId={dagensOppdrag[0]?.id || null}
         befaringBekreftet={erDagensHenvendelseBekreftet}
         hoyde="240px"
@@ -85,7 +100,13 @@ export default function DagensOversikt() {
 
       {dagensOppdrag.map((o, i) => {
         const kunde = kunder.find((k) => k.id === o.kundeId)
-        const farge = statusFarger[o.status] || statusFarger['Planlagt']
+        // Har kunden fått eller svart på et tilbud, vises samme status som i huben.
+        const t = tilbud.find((x) => x.oppdragId === o.id)
+        const lagretStatus = t && hentLagredeTilbudsstatuser()[t.id]
+        const merke = lagretStatus ? tilbudsstatusMerke(lagretStatus) : null
+        const farge = merke
+          ? { bg: merke.bakgrunn, tekst: merke.farge }
+          : statusFarger[o.status] || statusFarger['Planlagt']
         const bekreftet = o.henvendelseId && bekreftedeHenvendelser[o.henvendelseId]
 
         return (
@@ -135,7 +156,7 @@ export default function DagensOversikt() {
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  {o.status}
+                  {merke ? merke.tekst : o.status}
                 </span>
               </div>
 

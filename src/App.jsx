@@ -10,6 +10,7 @@ import KontrollerTilbud from './screens/KontrollerTilbud.jsx'
 import KundensMobil from './screens/KundensMobil.jsx'
 import AvtaleBekreftet from './screens/AvtaleBekreftet.jsx'
 import Hub from './hub/Hub.jsx'
+import Personvern from './screens/Personvern.jsx'
 
 // Appen (håndverker) krever innlogging. Lederen kan også se appen.
 // Huben krever leder. Kundens mobil har ingen innlogging (kunden logger ikke inn).
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/kunde" element={<KundensMobil />} />
           <Route path="/bekreftet" element={<KreverTilgang><AvtaleBekreftet /></KreverTilgang>} />
           <Route path="/hub" element={<KreverTilgang tillatt={[LEDER]}><Hub /></KreverTilgang>} />
+          <Route path="/personvern" element={<KreverTilgang><Personvern /></KreverTilgang>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
