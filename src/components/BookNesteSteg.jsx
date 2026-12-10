@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { kunder } from '../data/testdata.js'
 
 // Oppgave 5: Book neste steg – Mohammed
 // Når håndverkeren er på befaring, kan han booke neste avtale med kunden
@@ -179,6 +180,58 @@ export default function BookNesteSteg({ kundeId, oppdragId, henvendelseId, ansat
     </form>
   )
 }
+// Visning i dagens oversikt
+
+// Viser avtalene den innloggede håndverkeren har booket.
+// Avtaler i dag vises først, og senere avtaler står under med dato,
+// så man ser at avtalen havner på riktig dag.
+export function BookedeAvtaler({ ansattId }) {
+  const idag = dagensDato()
+
+  // Bare denne ansattes avtaler fra i dag og fremover
+  const mine = hentAvtaler().filter((a) => a.ansattId === ansattId && a.dato >= idag)
+
+  // Sorterer etter dato og klokkeslett, så den neste avtalen kommer først
+  mine.sort((a, b) => (a.dato + a.tid < b.dato + b.tid ? -1 : 1))
+
+  const avtalerIdag = mine.filter((a) => a.dato === idag)
+  const senereAvtaler = mine.filter((a) => a.dato > idag)
+
+  // Ingen avtaler betyr at vi ikke viser noe, så skjermen ikke blir rotete
+  if (mine.length === 0) return null
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <h3 style={{ margin: '0 0 8px 0', fontSize: 16 }}>Bookede avtaler</h3>
+
+      {avtalerIdag.length > 0 && <p style={stil.underoverskrift}>I dag</p>}
+      {avtalerIdag.map((a) => (
+        <AvtaleKort key={a.id} avtale={a} medDato={false} />
+      ))}
+
+      {senereAvtaler.length > 0 && <p style={stil.underoverskrift}>Senere</p>}
+      {senereAvtaler.map((a) => (
+        <AvtaleKort key={a.id} avtale={a} medDato={true} />
+      ))}
+    </div>
+  )
+}
+
+// Ett kort per avtale: tid, type og hvilken kunde det gjelder
+function AvtaleKort({ avtale, medDato }) {
+  const kunde = kunder.find((k) => k.id === avtale.kundeId)
+  // For avtaler senere viser vi datoen også, ellers bare klokkeslettet
+  const naar = medDato ? visDato(avtale.dato) + ' kl. ' + avtale.tid : 'kl. ' + avtale.tid
+
+  return (
+    <div style={stil.avtale}>
+      <strong style={{ fontSize: 14 }}>{naar} · {avtale.type}</strong>
+      <p style={{ margin: '4px 0 0 0', fontSize: 13, color: '#6b7280' }}>
+        {kunde ? kunde.navn : 'Ukjent kunde'}
+      </p>
+    </div>
+  )
+}
 
 // Utseendet. Fargene er de samme som resten av befaringsskjermen.
 const stil = {
@@ -189,4 +242,6 @@ const stil = {
   hovedknapp: { padding: '10px 20px', margin: '12px 8px 0 0', border: 0, borderRadius: 10, background: '#1F4E79', color: '#fff', fontWeight: 600 },
   feil: { padding: 10, background: '#FFF7ED', color: '#9A3412', borderRadius: 8, fontSize: 14 },
   ok: { padding: 10, background: '#F0FDF4', color: '#166534', borderRadius: 8, fontSize: 14 },
+    avtale: { padding: 12, marginBottom: 8, border: '1px solid #BFDBFE', borderRadius: 12, background: '#EFF6FF' },
+  underoverskrift: { margin: '8px 0 6px 0', fontSize: 12, fontWeight: 600, color: '#6b7280' },
 }
