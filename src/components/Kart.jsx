@@ -42,7 +42,7 @@ function TilpassKartUtsnitt({ punkter }) {
   return null;
 }
 
-// Lager blå dråpeformet nål med tall inni, og rød outline hvis den tilhører en aktiv henvendelse
+// Lager blå dråpeformet nål med tall inni, samt rød/grønn outline ved aktiv henvendelse
 function lagNummerertNal(
   nummer,
   erAktiv = false,
@@ -130,10 +130,58 @@ const ansattGpsIkon = L.divIcon({
   popupAnchor: [0, -13]
 });
 
+// Lager markør med grønn navneetikett og blå nål under for HubKart.jsx
+function lagAnsattHubIkon(navn) {
+  const fornavn = navn ? navn.trim().split(/\s+/)[0] : '';
+
+  return L.divIcon({
+    className: 'custom-hub-employee-pin',
+    html: `
+      <div style="
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translate(-50%, -100%);
+        filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
+      ">
+        <!-- Grønn etikett med den ansattes fornavn -->
+        <div style="
+          background: #008100;
+          color: #FFFFFF;
+          border: 2px solid #FFFFFF;
+          border-radius: 999px;
+          padding: 3px 10px;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-weight: 700;
+          font-size: 12px;
+          line-height: 1.2;
+          white-space: nowrap;
+          margin-bottom: 2px;
+        ">${fornavn}</div>
+
+        <!-- Blå dråpeformet nål under navnet som peker på posisjonen -->
+        <svg viewBox="0 0 24 30" width="24" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 8.4 12 18 12 18s12-9.6 12-18C24 5.373 18.627 0 12 0z"
+            fill="#2563EB"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+          />
+          <circle cx="12" cy="11" r="4" fill="#FFFFFF" />
+        </svg>
+      </div>
+    `,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -56]
+  });
+}
+
 export default function Kart({
   oppdragListe = [],
   kunderListe = [],
   tilbudListe = [],
+  egendefinerteMarkorer = [],
   ansattPosisjon = null,
   aktivtOppdragId = null,
   henvendelseOppdragId = null,
@@ -176,10 +224,17 @@ export default function Kart({
     o.posisjon.lng
   ]);
 
-  const allePunkter = ansattPosisjon
-    ? [[ansattPosisjon.lat, ansattPosisjon.lng], ...oppdragKoordinater]
-    : oppdragKoordinater;
+  const egendefinerteKoordinater = egendefinerteMarkorer
+    .filter((m) => m.posisjon)
+    .map((m) => [m.posisjon.lat, m.posisjon.lng]);
 
+  const allePunkter = [
+    ...(ansattPosisjon ? [[ansattPosisjon.lat, ansattPosisjon.lng]] : []),
+    ...oppdragKoordinater,
+    ...egendefinerteKoordinater
+  ];
+
+  // Standard senter (Oslo sentrum) dersom ingen punkter er sendt inn
   const standardSenter =
     allePunkter.length > 0 ? allePunkter[0] : [59.9142, 10.7522];
 
@@ -191,7 +246,8 @@ export default function Kart({
         borderRadius: '16px',
         overflow: 'hidden',
         border: '1.5px solid #3B82F6',
-        boxShadow: '0 0 14px rgba(59, 130, 246, 0.45), 0 0 4px rgba(37, 99, 235, 0.3)',
+        boxShadow:
+          '0 0 14px rgba(59, 130, 246, 0.45), 0 0 4px rgba(37, 99, 235, 0.3)',
         position: 'relative',
         zIndex: 0
       }}
@@ -209,6 +265,7 @@ export default function Kart({
 
         <TilpassKartUtsnitt punkter={allePunkter} />
 
+        {/* Rute mellom håndverker og dagens oppdrag */}
         {visRute && allePunkter.length > 1 && (
           <Polyline
             positions={allePunkter}
@@ -220,6 +277,7 @@ export default function Kart({
           />
         )}
 
+        {/* Håndverkerens nåværende GPS-posisjon */}
         {ansattPosisjon && (
           <Marker
             position={[ansattPosisjon.lat, ansattPosisjon.lng]}
@@ -233,6 +291,7 @@ export default function Kart({
           </Marker>
         )}
 
+        {/* Nummererte nåler for hvert oppdrag */}
         {oppdragMedPosisjon.map((item) => {
           const erAktiv = item.id === aktivtOppdragId;
           const erHenvendelse =
@@ -300,6 +359,35 @@ export default function Kart({
             </Marker>
           );
         })}
+
+        {/* Egendefinerte markører (brukes av HubKart.jsx for ansatte med samtykke) */}
+        {egendefinerteMarkorer.map((markor) => (
+          <Marker
+            key={markor.id}
+            position={[markor.posisjon.lat, markor.posisjon.lng]}
+            icon={lagAnsattHubIkon(markor.navn)}
+          >
+            <Popup>
+              <div style={{ minWidth: '165px', fontSize: '13px' }}>
+                <div style={{ fontWeight: 700, color: '#111827' }}>
+                  {markor.navn}
+                </div>
+                <div style={{ color: '#374151', marginTop: '2px' }}>
+                  {markor.jobb}
+                </div>
+                <div
+                  style={{
+                    color: '#6B7280',
+                    fontSize: '12px',
+                    marginTop: '4px'
+                  }}
+                >
+                  Sist oppdatert: kl. {markor.sistOppdatert}
+                </div>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
       </MapContainer>
     </div>
   );
