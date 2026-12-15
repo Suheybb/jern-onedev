@@ -150,7 +150,7 @@ function BefaringInnhold({ henvendelse, kunde, jobb }) {
           onChange={event => lagre({ ...utkast, notat: event.target.value })}
           placeholder="Beskriv det du har sett og avtalt med kunden."
           style={{ width: '100%', font: 'inherit', fontSize: 16, padding: 12, border: '1px solid #9CA3AF', borderRadius: 10, resize: 'vertical' }} />
-        <p style={{ ...stil.tekst, fontSize: 12 }}>Talenotat bruker tekstfelt i sprint 1. {utkast.notat.length}/5000 tegn.</p>
+        <p style={{ ...stil.tekst, fontSize: 12 }}>{utkast.notat.length}/5000 tegn.</p>
       </section>
 
       <section style={stil.kort}>
