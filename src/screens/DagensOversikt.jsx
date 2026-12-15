@@ -17,6 +17,14 @@ const statusFarger = {
   'Fullført': { bg: '#DCFCE7', tekst: '#15803D' }
 }
 
+// Følger klokkeslett i stedet for å alltid si «God morgen»
+function hilsen() {
+  const time = new Date().getHours()
+  if (time < 10) return 'God morgen'
+  if (time < 18) return 'God dag'
+  return 'God kveld'
+}
+
 export default function DagensOversikt() {
   const { innloggetAnsatt, byttAnsatt, ansatte, bekreftedeHenvendelser, erLeder } = useAnsatt()
 
@@ -41,7 +49,7 @@ export default function DagensOversikt() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
         <div>
           <h2 style={{ margin: '0 0 4px 0', fontSize: '22px' }}>
-            {erLeder ? `Dagen til ${innloggetAnsatt.fornavn}` : `God morgen, ${innloggetAnsatt.fornavn}`}
+            {erLeder ? `Dagen til ${innloggetAnsatt.fornavn}` : `${hilsen()}, ${innloggetAnsatt.fornavn}`}
           </h2>
           <p style={{ margin: 0, fontSize: '13px', color: '#6b7280' }}>
             {gpsTekst}
