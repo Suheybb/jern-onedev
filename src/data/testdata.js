@@ -162,8 +162,8 @@ export const oppdrag = [
         adresse: 'Storgata 12',
         dato: 'I dag',
         tidspunkt: '09:00',
-        sjekketInnKl: '09:02',
-        status: 'Pågår',
+        sjekketInnKl: null,
+        status: 'Planlagt',
         notatFraBefaring: 'Maling av stue, 2 strøk, 18 500 kr, oppstart uke 50',
         bilder: []
   },
