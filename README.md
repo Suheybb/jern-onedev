@@ -49,6 +49,24 @@ Prototypen lagrer det du gjør i nettleseren (localStorage). Vil du starte på n
 - Ingen passord. Den ekte løsningen bruker innloggingen på OneDevOS.
 - Menypunktene Henvendelser, Ansatte og Innstillinger i huben, og en egen admin-rolle
 
+## Kjente begrensninger
+
+Disse er kjent og ikke rettet, rettelsene krever ny funksjonalitet.
+
+**Tilbud fra andre ansatte enn Ola vises ikke i huben**
+- Når for eksempel Kari sender et tilbud og kunden godtar, blir svaret lagret riktig. Men huben viser henvendelsen som "Ny henvendelse."
+- Logg inn som Kari og trykk deg gjennom til lag tilbud, send tilbudet og godta som kunde, logg da inn som Eva og åpne huben.
+
+**Insjekk på befaring vises ikke på dagens oversikt.**
+- Insjekken lagrer bare i befaringsutkastet.
+- Logg inn som Ola, registrer innsjekk på Befaring siden og gå tilbake til dagens oversikt.
+
+**"Se hva kontoret ser", sender tilbake til første side**
+- Logget inn som Ola, og  går gjennom hele flyten. Når man trykker på "Se hva kontoret ser", blir man sendt til startsiden.
+
+**Annet**
+- Ingen nullstill knapp, må slette dataen for å starte på nytt.
+
 ## Dokumentasjon i repoet
 
 | Fil | Innhold |
